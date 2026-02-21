@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - ANGELINA AI Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: {
+                            primary: '#0B0F17',
+                            secondary: '#111827',
+                            card: '#151C2C',
+                            input: '#0D1220',
+                        },
+                        accent: {
+                            DEFAULT: '#00E5BF',
+                            dim: 'rgba(0,229,191,0.15)',
+                            blue: '#3B82F6',
+                            purple: '#8B5CF6',
+                            orange: '#FF8A50',
+                            pink: '#EC4899',
+                        },
+                        status: {
+                            success: '#3FB950',
+                            error: '#F85149',
+                            warning: '#F59E0B',
+                        },
+                        text: {
+                            primary: '#F0F6FC',
+                            secondary: '#8B949E',
+                            muted: '#484F58',
+                        },
+                        border: {
+                            DEFAULT: 'rgba(255,255,255,0.06)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 24px rgba(0,0,0,0.4)',
+                        'glow': '0 0 15px rgba(0, 229, 191, 0.1)',
+                    },
+                    letterSpacing: {
+                        'widest-xl': '12px',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F17;
+            color: #F0F6FC;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F17; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151; 
+        }
+
+        /* Card Hover Effect */
+        .action-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .action-card:hover {
+            border-color: rgba(0,229,191,0.2);
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px rgba(0, 229, 191, 0.05);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Voice Button Pulse */
+        .voice-btn-pulse::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 229, 191, 0.3);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { width: 100%; height: 100%; opacity: 0.5; }
+            100% { width: 160%; height: 160%; opacity: 0; }
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <!-- TOPBAR -->
+    <header id="header" class="h-[56px] bg-bg-secondary border-b border-border flex items-center justify-between px-6 z-50 shrink-0">
+        <!-- Logo & Brand -->
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-accent flex items-center justify-center text-bg-primary font-bold text-lg shadow-lg shadow-accent/20">
+                <i class="fa-solid fa-a"></i>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="font-bold text-lg tracking-wide text-text-primary">ANGELINA</span>
+                <div class="px-2 py-0.5 rounded-full bg-status-success/10 border border-status-success/20 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></span>
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-status-success">Online</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="hidden md:flex items-center h-full">
+            <a href="#" class="h-full flex items-center px-5 text-sm font-medium text-accent border-b-2 border-accent bg-accent/5">Chat</a>
+            <a href="#" class="h-full flex items-center px-5 text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">Tasks</a>
+            <a href="#" class="h-full flex items-center px-5 text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">Dashboard</a>
+            <a href="#" class="h-full flex items-center px-5 text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">Social</a>
+            <a href="#" class="h-full flex items-center px-5 text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">Settings</a>
+        </nav>
+
+        <!-- Right Tools -->
+        <div class="flex items-center gap-4">
+            <div class="relative hidden sm:block">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-xs"></i>
+                <input type="text" placeholder="Search..." class="bg-bg-input border border-border rounded-lg h-8 pl-9 pr-3 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-accent/50 w-48 transition-colors">
+                <div class="absolute right-2 top-1/2 -translate-y-1/2 flex gap-1">
+                    <span class="bg-bg-card border border-border rounded px-1.5 py-0.5 text-[10px] text-text-secondary font-mono">⌘</span>
+                    <span class="bg-bg-card border border-border rounded px-1.5 py-0.5 text-[10px] text-text-secondary font-mono">K</span>
+                </div>
+            </div>
+            
+            <button class="relative text-text-secondary hover:text-text-primary transition-colors">
+                <i class="fa-regular fa-bell"></i>
+                <span class="absolute -top-1 -right-1 w-2 h-2 bg-accent-orange rounded-full border border-bg-secondary"></span>
+            </button>
+            
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-accent-blue to-accent-purple p-[1px] cursor-pointer">
+                <div class="w-full h-full rounded-full bg-bg-secondary flex items-center justify-center overflow-hidden">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="User" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <div class="flex flex-1 overflow-hidden">
+        
+        <!-- CENTER CONTENT AREA -->
+        <main id="main-content" class="flex-1 flex flex-col relative overflow-y-auto bg-bg-primary">
+            <!-- Background Decoration -->
+            <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+                <div class="absolute top-1/4 left-1/4 w-[800px] h-[800px] bg-accent/5 rounded-full blur-[120px] opacity-20"></div>
+                <div class="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-accent-purple/5 rounded-full blur-[100px] opacity-20"></div>
+            </div>
+
+            <div class="flex-1 flex flex-col justify-center items-center w-full max-w-[1280px] mx-auto px-6 py-12 z-10">
+                
+                <!-- Hero Section -->
+                <div class="text-center mb-12 animate-[fadeIn_0.6s_ease-out]">
+                    <h1 class="text-text-primary text-[42px] font-light tracking-[12px] uppercase mb-4 leading-tight">Angelina</h1>
+                    <div class="flex items-center justify-center gap-4 mb-8">
+                        <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-text-muted"></div>
+                        <h2 class="text-[11px] font-semibold tracking-[5px] uppercase text-text-muted">Personal AI Operating System</h2>
+                        <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-text-muted"></div>
+                    </div>
+                    <p class="text-text-secondary text-base max-w-[500px] mx-auto leading-relaxed">
+                        <span class="text-accent font-semibold">Dhruv!</span> I'm your Angelina. What are we building today?
+                    </p>
+                </div>
+
+                <!-- Action Grid (3x3) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 w-full max-w-[800px] mb-12">
+                    
+                    <!-- Card 1: Check Email -->
+                    <button class="action-card bg-bg-card p-4 rounded-xl flex items-center gap-4 group text-left">
+                        <div class="w-10 h-10 rounded-lg bg-accent-blue/15 flex items-center justify-center text-accent-blue group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-text-primary mb-0.5">Check Email</div>
+                            <div class="text-xs text-text-secondary">3 unread from team</div>
+                        </div>
+                    </button>
+
+                    <!-- Card 2: Create Task -->
+                    <button class="action-card bg-bg-card p-4 rounded-xl flex items-center gap-4 group text-left">
+                        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-text-primary mb-0.5">Create Task</div>
+                            <div class="text-xs text-text-secondary">Add to today's list</div>
+                        </div>
+                    </button>
+
+                    <!-- Card 3: Calendar -->
+                    <button class="action-card bg-bg-card p-4 rounded-xl flex items-center gap-4 group text-left">
+                        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-regular fa-calendar"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-text-primary mb-0.5">Calendar</div>
+                            <div class="text-xs text-text-secondary">Next: Sync at 2pm</div>
+                        </div>
+                    </button>
+
+                    <!-- Card 4: Web Search -->
+                    <button class="action-card bg-bg-card p-4 rounded-xl flex items-center gap-4 group text-left">
+                        <div class="w-10 h-10 rounded-lg bg-accent-blue/15 flex items-center justify-center text-accent-blue group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-text-primary mb-0.5">Web Search</div>
+                            <div class="text-xs text-text-secondary">Browse the internet</div>
+                        </div>
+                    </button>
+
+                    <!-- Card 5: Wikipedia -->
+                    <button class="action-card bg-bg-card p-4 rounded-xl flex items-center gap-4 group text-left">
+                        <div class="w-10 h-10 rounded-lg bg-accent-purple/15 flex items-center justify-center text-accent-purple group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-brands fa-wikipedia-w"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-text-primary mb-0.5">Wikipedia</div>
+                            <div class="text-xs text-text-secondary">Research topics</div>
+                        </div>
+                    </button>
+
+                    <!-- Card 6: Hacker News -->
+                    <button class="action-card bg-bg-card p-4 rounded-xl flex items-center gap-4 group text-left">
+                        <div class="w-10 h-10 rounded-lg bg-accent-orange/15 flex items-center justify-center text-accent-orange group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-brands fa-y-combinator"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-text-primary mb-0.5">Hacker News</div>
+                            <div class="text-xs text-text-secondary">Top stories today</div>
+                        </div>
+                    </button>
+
+                    <!-- Card 7: Call Me -->
+                    <button class="action-card bg-bg-card p-4 rounded-xl flex items-center gap-4 group text-left">
+                        <div class="w-10 h-10 rounded-lg bg-accent-blue/15 flex items-center justify-center text-accent-blue group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-text-primary mb-0.5">Call Me</div>
+                            <div class="text-xs text-text-secondary">Start voice session</div>
+                        </div>
+                    </button>
+
+                    <!-- Card 8: Costs -->
+                    <button class="action-card bg-bg-card p-4 rounded-xl flex items-center gap-4 group text-left">
+                        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-text-primary mb-0.5">Costs</div>
+                            <div class="text-xs text-text-secondary">View usage & billing</div>
+                        </div>
+                    </button>
+
+                    <!-- Card 9: Analytics -->
+                    <button class="action-card bg-bg-card p-4 rounded-xl flex items-center gap-4 group text-left">
+                        <div class="w-10 h-10 rounded-lg bg-accent-pink/15 flex items-center justify-center text-accent-pink group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-text-primary mb-0.5">Analytics</div>
+                            <div class="text-xs text-text-secondary">Performance stats</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Input Area -->
+                <div class="w-full max-w-[560px] flex flex-col gap-3">
+                    
+                    <!-- Model Selectors -->
+                    <div class="flex items-center gap-2 px-1">
+                        <div class="bg-bg-card border border-border rounded-full px-3 py-1 flex items-center gap-2 cursor-pointer hover:border-accent-blue/30 transition-colors">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent-blue"></span>
+                            <span class="text-[11px] font-medium text-text-secondary">Gemini 3 Flash</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] text-text-muted"></i>
+                        </div>
+                        <div class="bg-bg-card border border-border rounded-full px-3 py-1 flex items-center gap-2 cursor-pointer hover:border-accent-purple/30 transition-colors">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent-purple"></span>
+                            <span class="text-[11px] font-medium text-text-secondary">GPT-4o Mini RealTime</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] text-text-muted"></i>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="relative group">
+                        <div class="absolute -inset-0.5 bg-gradient-to-r from-accent/20 to-accent-blue/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                        <div class="relative flex items-center bg-bg-input border border-border rounded-[14px] p-1.5 pl-4 shadow-lg shadow-black/20 focus-within:border-accent/30 transition-colors">
+                            <input type="text" placeholder="Type a message or click A to talk..." class="flex-1 bg-transparent border-none text-text-primary placeholder-text-muted text-[15px] focus:outline-none h-10">
+                            
+                            <div class="flex items-center gap-1.5 pr-1">
+                                <button class="w-8 h-8 flex items-center justify-center rounded-lg text-text-muted hover:text-text-primary hover:bg-white/5 transition-colors">
+                                    <i class="fa-solid fa-paperclip text-sm"></i>
+                                </button>
+                                <button class="w-11 h-11 flex items-center justify-center rounded-full bg-accent text-bg-primary font-bold text-lg hover:bg-accent/90 transition-colors shadow-lg shadow-accent/20 voice-btn-pulse relative">
+                                    <i class="fa-solid fa-microphone" style="display:none;"></i>
+                                    <span>A</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-[10px] text-text-muted mt-2">Angelina can make mistakes. Consider checking important information.</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- RIGHT SIDEBAR (Desktop) -->
+        <aside id="right-sidebar" class="w-[300px] bg-[#0E1322] border-l border-border hidden xl:flex flex-col shrink-0 overflow-y-auto">
+            
+            <!-- Activity Feed Section -->
+            <div class="p-5 border-b border-border/50">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-text-muted">Activity Feed</h3>
+                    <button class="text-text-muted hover:text-text-secondary transition-colors">
+                        <i class="fa-solid fa-filter text-xs"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-3">
+                    <!-- Feed Item 1 -->
+                    <div class="flex gap-3 items-start p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer group">
+                        <div class="w-8 h-8 rounded bg-bg-card border border-border flex items-center justify-center shrink-0 mt-0.5 text-accent-blue">
+                            <i class="fa-solid fa-code text-xs"></i>
+                        </div>
+                        <div>
+                            <p class="text-[13px] text-text-secondary group-hover:text-text-primary transition-colors line-clamp-2">Generated code for landing page hero section</p>
+                            <span class="text-[10px] text-text-muted mt-1 block">2 mins ago</span>
+                        </div>
+                    </div>
+
+                    <!-- Feed Item 2 -->
+                    <div class="flex gap-3 items-start p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer group">
+                        <div class="w-8 h-8 rounded bg-bg-card border border-border flex items-center justify-center shrink-0 mt-0.5 text-accent-purple">
+                            <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                        </div>
+                        <div>
+                            <p class="text-[13px] text-text-secondary group-hover:text-text-primary transition-colors line-clamp-2">Summarized meeting notes from Product Sync</p>
+                            <span class="text-[10px] text-text-muted mt-1 block">1 hour ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions Section -->
+            <div class="p-5 border-b border-border/50">
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-text-muted mb-4">Quick Actions</h3>
+                <div class="grid grid-cols-2 gap-2">
+                    <button class="bg-bg-card border border-border hover:border-accent/30 rounded-lg p-3 flex flex-col items-center justify-center gap-2 transition-all hover:-translate-y-0.5 group h-24">
+                        <div class="w-8 h-8 rounded bg-accent/10 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-text-secondary group-hover:text-text-primary">New Note</span>
+                    </button>
+                    <button class="bg-bg-card border border-border hover:border-accent-orange/30 rounded-lg p-3 flex flex-col items-center justify-center gap-2 transition-all hover:-translate-y-0.5 group h-24">
+                        <div class="w-8 h-8 rounded bg-accent-orange/10 flex items-center justify-center text-accent-orange group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bug text-xs"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-text-secondary group-hover:text-text-primary">Report Bug</span>
+                    </button>
+                    <button class="bg-bg-card border border-border hover:border-accent-blue/30 rounded-lg p-3 flex flex-col items-center justify-center gap-2 transition-all hover:-translate-y-0.5 group h-24">
+                        <div class="w-8 h-8 rounded bg-accent-blue/10 flex items-center justify-center text-accent-blue group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-share-nodes text-xs"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-text-secondary group-hover:text-text-primary">Share</span>
+                    </button>
+                    <button class="bg-bg-card border border-border hover:border-accent-pink/30 rounded-lg p-3 flex flex-col items-center justify-center gap-2 transition-all hover:-translate-y-0.5 group h-24">
+                        <div class="w-8 h-8 rounded bg-accent-pink/10 flex items-center justify-center text-accent-pink group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-gear text-xs"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-text-secondary group-hover:text-text-primary">Config</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tasks Section (Empty State) -->
+            <div class="p-5 border-b border-border/50 flex-1 min-h-[160px]">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-text-muted">Tasks</h3>
+                    <button class="w-5 h-5 rounded hover:bg-white/10 flex items-center justify-center text-text-muted transition-colors">
+                        <i class="fa-solid fa-plus text-[10px]"></i>
+                    </button>
+                </div>
+                
+                <div class="h-full flex flex-col items-center justify-center text-center py-6 px-2 opacity-60">
+                    <div class="w-12 h-12 rounded-full bg-bg-card border border-border flex items-center justify-center mb-3 text-text-muted">
+                        <i class="fa-solid fa-check text-lg"></i>
+                    </div>
+                    <p class="text-[13px] text-text-secondary">No tasks yet</p>
+                    <p class="text-[11px] text-text-muted mt-1">Say "add task" to create one</p>
+                </div>
+            </div>
+
+            <!-- Revenue Widget -->
+            <div class="p-5 mt-auto">
+                <div class="bg-bg-card border border-border rounded-xl p-4 relative overflow-hidden group hover:border-accent/20 transition-colors">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-accent/5 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                    
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-accent-dim flex items-center justify-center text-accent">
+                            <i class="fa-solid fa-dollar-sign text-sm"></i>
+                        </div>
+                        <span class="bg-bg-primary/50 border border-border rounded px-1.5 py-0.5 text-[10px] text-text-muted uppercase tracking-wide">Lifetime</span>
+                    </div>
+                    
+                    <div>
+                        <div class="text-[11px] text-text-secondary mb-1">Current Revenue</div>
+                        <div class="text-2xl font-bold text-text-primary tracking-tight font-mono">$0.00</div>
+                    </div>
+
+                    <!-- Mini chart decoration -->
+                    <div class="mt-4 flex items-end gap-1 h-6 opacity-30">
+                        <div class="w-1/5 bg-accent h-[20%] rounded-t-sm"></div>
+                        <div class="w-1/5 bg-accent h-[40%] rounded-t-sm"></div>
+                        <div class="w-1/5 bg-accent h-[30%] rounded-t-sm"></div>
+                        <div class="w-1/5 bg-accent h-[60%] rounded-t-sm"></div>
+                        <div class="w-1/5 bg-accent h-[45%] rounded-t-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Mobile Nav Overlay (Hidden by default) -->
+    <div id="mobile-nav" class="fixed inset-0 bg-bg-primary/95 backdrop-blur-lg z-[60] transform translate-x-full transition-transform duration-300 md:hidden flex flex-col p-6">
+        <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-accent flex items-center justify-center text-bg-primary font-bold text-lg">
+                    <i class="fa-solid fa-a"></i>
+                </div>
+                <span class="font-bold text-lg tracking-wide text-text-primary">ANGELINA</span>
+            </div>
+            <button id="close-mobile-nav" class="text-text-secondary p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        
+        <nav class="flex flex-col gap-4">
+            <a href="#" class="text-lg font-medium text-accent">Chat</a>
+            <a href="#" class="text-lg font-medium text-text-secondary hover:text-text-primary">Tasks</a>
+            <a href="#" class="text-lg font-medium text-text-secondary hover:text-text-primary">Dashboard</a>
+            <a href="#" class="text-lg font-medium text-text-secondary hover:text-text-primary">Social</a>
+            <a href="#" class="text-lg font-medium text-text-secondary hover:text-text-primary">Settings</a>
+        </nav>
+
+        <div class="mt-auto border-t border-border pt-6">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-accent-blue overflow-hidden">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="User" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <div class="text-sm font-medium text-text-primary">Dhruv</div>
+                    <div class="text-xs text-text-muted">Pro Plan</div>
+                </div>
+            </div>
+            <button class="w-full bg-bg-card border border-border text-text-secondary py-3 rounded-lg font-medium hover:text-text-primary hover:border-accent/30 transition-colors">
+                Log Out
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Button (Visible on mobile only) -->
+    <button id="open-mobile-nav" class="fixed bottom-6 right-6 md:hidden w-12 h-12 bg-bg-card border border-border rounded-full shadow-lg shadow-black/40 flex items-center justify-center text-text-primary z-50">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <script>
+        // Simple Mobile Nav Toggle
+        const mobileNav = document.getElementById('mobile-nav');
+        const openBtn = document.getElementById('open-mobile-nav');
+        const closeBtn = document.getElementById('close-mobile-nav');
+
+        openBtn.addEventListener('click', () => {
+            mobileNav.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileNav.classList.add('translate-x-full');
+        });
+
+        // Add subtle hover effects for cards using JS for smoother interaction
+        const cards = document.querySelectorAll('.action-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+</html>

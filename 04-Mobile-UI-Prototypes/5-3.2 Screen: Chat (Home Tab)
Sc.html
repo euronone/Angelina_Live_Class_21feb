@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .font-jetbrains {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .metallic-gradient {
+            background: linear-gradient(180deg, #f0f0f5 0%, #c8c8d0 20%, #8a8a96 40%, #5a5a66 60%, #8a8a96 80%, #c8c8d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glow-soft {
+            box-shadow: 0 0 15px rgba(0, 200, 232, 0.12);
+        }
+        
+        .glow-medium {
+            box-shadow: 0 0 20px rgba(0, 200, 232, 0.25);
+        }
+        
+        .glow-large {
+            box-shadow: 0 0 30px rgba(0, 200, 232, 0.4);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-shadow-hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .bg-deep-space { background-color: #0a0a0f; }
+        .bg-charcoal { background-color: #141418; }
+        .bg-gunmetal { background-color: #1e1e24; }
+        .bg-steel-dark { background-color: #2a2a32; }
+        .bg-steel-mid { background-color: #3a3a44; }
+        .bg-steel-light { background-color: #4a4a56; }
+        
+        .text-cyan-glow { color: #00c8e8; }
+        .text-cyan-teal { color: #00a8b8; }
+        .text-primary { color: #e0e0e8; }
+        .text-secondary { color: #9090a0; }
+        .text-muted { color: #606070; }
+        
+        .border-steel-dark { border-color: #2a2a32; }
+        .border-steel-mid { border-color: #3a3a44; }
+        .border-cyan-glow { border-color: #00c8e8; }
+        
+        .hover\:bg-steel-mid:hover { background-color: #3a3a44; }
+        .hover\:bg-steel-light:hover { background-color: #4a4a56; }
+        .hover\:glow-medium:hover { box-shadow: 0 0 20px rgba(0, 200, 232, 0.25); }
+        
+        .active\:bg-steel-light:active { background-color: #4a4a56; }
+        
+        .input-gradient {
+            background: linear-gradient(180deg, #0a0a0f 0%, #141418 100%);
+        }
+        
+        .message-bubble-user {
+            background: linear-gradient(135deg, #1e1e24 0%, #2a2a32 100%);
+            border: 1px solid rgba(0, 200, 232, 0.3);
+        }
+        
+        .message-bubble-ai {
+            background: #141418;
+            border: 1px solid #2a2a32;
+        }
+        
+        .quick-action-pill {
+            background: #1e1e24;
+            border: 1px solid #2a2a32;
+        }
+        
+        .quick-action-pill:hover {
+            background: #2a2a32;
+            border-color: #00c8e8;
+        }
+        
+        .typing-indicator span {
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% { opacity: 0.3; }
+            30% { opacity: 1; }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-space': '#0a0a0f',
+                        'charcoal': '#141418',
+                        'gunmetal': '#1e1e24',
+                        'steel-dark': '#2a2a32',
+                        'steel-mid': '#3a3a44',
+                        'steel-light': '#4a4a56',
+                        'cyan-glow': '#00c8e8',
+                        'cyan-teal': '#00a8b8',
+                        'text-primary': '#e0e0e8',
+                        'text-secondary': '#9090a0',
+                        'text-muted': '#606070',
+                        'success': '#00e88c',
+                        'warning': '#e8a800',
+                        'error': '#e84040'
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'inter': ['Inter', 'system-ui', 'sans-serif'],
+                        'jetbrains': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-deep-space text-text-primary">
+
+<header id="header" class="bg-charcoal border-b border-steel-dark fixed top-0 left-0 right-0 z-50" style="height: 56px;">
+    <div class="h-full px-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center glow-medium">
+                <i class="fa-solid fa-wand-magic-sparkles text-deep-space text-sm"></i>
+            </div>
+            <h1 class="font-orbitron text-xl font-bold metallic-gradient">ANGELINA</h1>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="relative">
+                <div class="w-2 h-2 rounded-full bg-success absolute -top-0.5 -right-0.5 animate-pulse"></div>
+            </div>
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-gunmetal hover:bg-steel-mid transition-all">
+                <i class="fa-solid fa-gear text-text-secondary"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="chat-container" class="pt-14 pb-32 px-4 bg-deep-space" style="min-height: 840px;">
+    <div class="max-w-full mx-auto space-y-3">
+        
+        <div id="message-1" class="flex items-start gap-2">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="User" class="w-7 h-7 rounded-full border border-cyan-glow flex-shrink-0">
+            <div class="flex-1 max-w-[80%]">
+                <div class="message-bubble-user rounded-2xl rounded-tl-md p-3 glow-soft">
+                    <p class="text-sm text-text-primary leading-relaxed" style="font-size: 15px;">Hey Angelina, can you help me design a landing page for my new AI product?</p>
+                </div>
+                <span class="text-xs text-text-muted mt-1 block" style="font-size: 11px;">10:23 AM</span>
+            </div>
+        </div>
+
+        <div id="message-2" class="flex items-start gap-2 flex-row-reverse">
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center flex-shrink-0 glow-medium">
+                <i class="fa-solid fa-sparkles text-deep-space text-xs"></i>
+            </div>
+            <div class="flex-1 max-w-[80%] flex flex-col items-end">
+                <div class="message-bubble-ai rounded-2xl rounded-tr-md p-3 w-full">
+                    <p class="text-sm text-text-primary leading-relaxed" style="font-size: 15px;">Absolutely! I'd love to help you create a stunning landing page. Let me ask you a few questions first:</p>
+                    <ul class="mt-2 space-y-1 text-sm text-text-secondary" style="font-size: 15px;">
+                        <li class="flex items-start gap-2">
+                            <span class="text-cyan-glow">•</span>
+                            <span>What's the main value proposition?</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-cyan-glow">•</span>
+                            <span>Who is your target audience?</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-cyan-glow">•</span>
+                            <span>Any specific style preferences?</span>
+                        </li>
+                    </ul>
+                </div>
+                <span class="text-xs text-text-muted mt-1" style="font-size: 11px;">10:23 AM</span>
+            </div>
+        </div>
+
+        <div id="message-3" class="flex items-start gap-2">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="User" class="w-7 h-7 rounded-full border border-cyan-glow flex-shrink-0">
+            <div class="flex-1 max-w-[80%]">
+                <div class="message-bubble-user rounded-2xl rounded-tl-md p-3 glow-soft">
+                    <p class="text-sm text-text-primary leading-relaxed" style="font-size: 15px;">It's an AI-powered analytics tool for businesses. Target audience is tech-savvy professionals. I want something modern and futuristic.</p>
+                </div>
+                <span class="text-xs text-text-muted mt-1 block" style="font-size: 11px;">10:24 AM</span>
+            </div>
+        </div>
+
+        <div id="message-4" class="flex items-start gap-2 flex-row-reverse">
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center flex-shrink-0 glow-medium">
+                <i class="fa-solid fa-sparkles text-deep-space text-xs"></i>
+            </div>
+            <div class="flex-1 max-w-[80%] flex flex-col items-end">
+                <div class="message-bubble-ai rounded-2xl rounded-tr-md p-3 w-full">
+                    <p class="text-sm text-text-primary leading-relaxed" style="font-size: 15px;">Perfect! I'll create a modern, futuristic landing page with dark theme and cyan accents. Here's what I'm thinking:</p>
+                    <div class="mt-3 p-3 bg-charcoal rounded-lg border border-steel-dark">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-check text-success text-xs"></i>
+                            <span class="text-xs text-text-primary font-semibold">Hero Section</span>
+                        </div>
+                        <p class="text-xs text-text-secondary leading-relaxed">Bold headline, animated dashboard preview, clear CTA</p>
+                    </div>
+                    <div class="mt-2 p-3 bg-charcoal rounded-lg border border-steel-dark">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-check text-success text-xs"></i>
+                            <span class="text-xs text-text-primary font-semibold">Features Grid</span>
+                        </div>
+                        <p class="text-xs text-text-secondary leading-relaxed">Key benefits with icons and descriptions</p>
+                    </div>
+                    <div class="mt-2 p-3 bg-charcoal rounded-lg border border-steel-dark">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-check text-success text-xs"></i>
+                            <span class="text-xs text-text-primary font-semibold">Social Proof</span>
+                        </div>
+                        <p class="text-xs text-text-secondary leading-relaxed">Testimonials and client logos</p>
+                    </div>
+                </div>
+                <span class="text-xs text-text-muted mt-1" style="font-size: 11px;">10:25 AM</span>
+            </div>
+        </div>
+
+        <div id="message-5" class="flex items-start gap-2">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="User" class="w-7 h-7 rounded-full border border-cyan-glow flex-shrink-0">
+            <div class="flex-1 max-w-[80%]">
+                <div class="message-bubble-user rounded-2xl rounded-tl-md p-3 glow-soft">
+                    <p class="text-sm text-text-primary leading-relaxed" style="font-size: 15px;">That sounds great! Can you show me the design?</p>
+                </div>
+                <span class="text-xs text-text-muted mt-1 block" style="font-size: 11px;">10:26 AM</span>
+            </div>
+        </div>
+
+        <div id="message-6" class="flex items-start gap-2 flex-row-reverse">
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center flex-shrink-0 glow-medium">
+                <i class="fa-solid fa-sparkles text-deep-space text-xs"></i>
+            </div>
+            <div class="flex-1 max-w-[80%] flex flex-col items-end">
+                <div class="message-bubble-ai rounded-2xl rounded-tr-md p-3 w-full">
+                    <div class="typing-indicator flex items-center gap-1 py-1">
+                        <span class="w-2 h-2 rounded-full bg-cyan-glow"></span>
+                        <span class="w-2 h-2 rounded-full bg-cyan-glow"></span>
+                        <span class="w-2 h-2 rounded-full bg-cyan-glow"></span>
+                        <span class="text-xs text-text-muted ml-2">Generating design...</span>
+                    </div>
+                </div>
+                <span class="text-xs text-text-muted mt-1" style="font-size: 11px;">10:26 AM</span>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<div id="quick-actions" class="fixed left-0 right-0 bg-deep-space border-t border-steel-dark px-4 py-3 overflow-x-auto" style="bottom: 88px;">
+    <div class="flex gap-2 pb-1">
+        <button class="quick-action-pill flex-shrink-0 px-3 rounded-full transition-all hover:glow-soft" style="height: 32px; padding: 0 12px;">
+            <span class="text-xs text-text-primary font-medium whitespace-nowrap">✨ Redesign this</span>
+        </button>
+        <button class="quick-action-pill flex-shrink-0 px-3 rounded-full transition-all hover:glow-soft" style="height: 32px; padding: 0 12px;">
+            <span class="text-xs text-text-primary font-medium whitespace-nowrap">🎨 Change colors</span>
+        </button>
+        <button class="quick-action-pill flex-shrink-0 px-3 rounded-full transition-all hover:glow-soft" style="height: 32px; padding: 0 12px;">
+            <span class="text-xs text-text-primary font-medium whitespace-nowrap">📱 Mobile version</span>
+        </button>
+        <button class="quick-action-pill flex-shrink-0 px-3 rounded-full transition-all hover:glow-soft" style="height: 32px; padding: 0 12px;">
+            <span class="text-xs text-text-primary font-medium whitespace-nowrap">💡 Add features</span>
+        </button>
+        <button class="quick-action-pill flex-shrink-0 px-3 rounded-full transition-all hover:glow-soft" style="height: 32px; padding: 0 12px;">
+            <span class="text-xs text-text-primary font-medium whitespace-nowrap">🔍 Analyze</span>
+        </button>
+    </div>
+</div>
+
+<div id="input-area" class="fixed bottom-0 left-0 right-0 input-gradient border-t border-steel-dark p-3">
+    <div class="flex items-end gap-2">
+        <div class="flex-1 relative">
+            <input 
+                type="text" 
+                placeholder="Ask Angelina anything..." 
+                class="w-full bg-charcoal text-text-primary border border-steel-dark rounded-full px-4 outline-none focus:border-cyan-glow focus:glow-soft transition-all"
+                style="height: 44px; padding: 12px 48px 12px 16px; font-size: 15px;"
+            >
+            <button class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-gunmetal hover:bg-steel-mid transition-all">
+                <i class="fa-solid fa-paperclip text-text-secondary text-sm"></i>
+            </button>
+        </div>
+        <button class="flex-shrink-0 bg-gunmetal rounded-full flex items-center justify-center border-2 glow-large hover:scale-105 active:scale-95 transition-all" style="width: 56px; height: 56px; border-color: rgba(0, 200, 232, 0.3);">
+            <i class="fa-solid fa-microphone text-cyan-glow" style="font-size: 24px;"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const mainContent = document.getElementById('chat-container');
+        mainContent.scrollTop = mainContent.scrollHeight;
+        
+        const input = document.querySelector('input[type="text"]');
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && this.value.trim()) {
+                console.log('Message sent:', this.value);
+                this.value = '';
+            }
+        });
+        
+        const voiceButton = document.querySelector('#input-area button[class*="glow-large"]');
+        voiceButton.addEventListener('click', function() {
+            this.classList.toggle('bg-cyan-glow');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('text-cyan-glow');
+            icon.classList.toggle('text-deep-space');
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e8;
+        }
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .jetbrains {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .gradient-text {
+            background: linear-gradient(180deg, #f0f0f5 0%, #c8c8d0 20%, #8a8a96 40%, #5a5a66 60%, #8a8a96 80%, #c8c8d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glow-soft {
+            box-shadow: 0 0 15px rgba(0, 200, 232, 0.12);
+        }
+        .glow-medium {
+            box-shadow: 0 0 20px rgba(0, 200, 232, 0.25);
+        }
+        .glow-strong {
+            box-shadow: 0 0 30px rgba(0, 200, 232, 0.4);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .card-shadow-hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+        .integration-card {
+            background: linear-gradient(135deg, #1e1e24 0%, #141418 100%);
+            border: 1px solid #2a2a32;
+            transition: all 0.3s ease;
+        }
+        .integration-card:hover {
+            border-color: rgba(0, 200, 232, 0.3);
+            box-shadow: 0 0 20px rgba(0, 200, 232, 0.1);
+        }
+        .integration-card.connected {
+            border-color: rgba(0, 232, 140, 0.3);
+        }
+        .integration-card.connected:hover {
+            box-shadow: 0 0 20px rgba(0, 232, 140, 0.1);
+        }
+        .sidebar-link {
+            transition: all 0.3s ease;
+        }
+        .sidebar-link:hover {
+            background: #2a2a32;
+            border-left: 3px solid #00c8e8;
+            box-shadow: 0 0 15px rgba(0, 200, 232, 0.12);
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #00c8e8;
+        }
+        .btn-primary {
+            background: #00c8e8;
+            color: #0a0a0f;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: #00a8b8;
+            box-shadow: 0 0 20px rgba(0, 200, 232, 0.25);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-space': '#0a0a0f',
+                        'charcoal': '#141418',
+                        'gunmetal': '#1e1e24',
+                        'steel-dark': '#2a2a32',
+                        'steel-mid': '#3a3a44',
+                        'steel-light': '#4a4a56',
+                        'cyan-glow': '#00c8e8',
+                        'cyan-teal': '#00a8b8',
+                        'text-primary': '#e0e0e8',
+                        'text-secondary': '#9090a0',
+                        'text-muted': '#606070',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-deep-space text-text-primary">
+
+<header id="header" class="fixed top-0 left-0 right-0 bg-charcoal border-b border-steel-dark z-50">
+    <div class="max-w-[1920px] mx-auto px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-12">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-cyan-glow to-cyan-teal rounded-lg flex items-center justify-center glow-medium">
+                    <i class="fa-solid fa-gem text-deep-space text-xl"></i>
+                </div>
+                <span class="orbitron text-2xl font-bold gradient-text">ANGELINA</span>
+            </div>
+            <nav class="flex items-center space-x-8">
+                <a href="#dashboard" class="nav-link text-text-primary font-medium">Dashboard</a>
+                <a href="#agents" class="nav-link text-text-primary font-medium">Agents</a>
+                <a href="#integrations" class="nav-link text-cyan-glow font-medium">Integrations</a>
+                <a href="#analytics" class="nav-link text-text-primary font-medium">Analytics</a>
+                <a href="#settings" class="nav-link text-text-primary font-medium">Settings</a>
+            </nav>
+        </div>
+        <div class="flex items-center space-x-4">
+            <button class="w-10 h-10 bg-gunmetal rounded-lg flex items-center justify-center hover:bg-steel-mid glow-soft transition-all">
+                <i class="fa-solid fa-bell text-cyan-glow"></i>
+            </button>
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-cyan-glow glow-soft">
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="User" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="flex pt-20">
+    <aside id="sidebar" class="fixed left-0 top-20 bottom-0 w-80 bg-charcoal border-r border-steel-dark overflow-y-auto">
+        <div class="p-6">
+            <div class="mb-8">
+                <h3 class="orbitron text-sm font-bold text-cyan-glow uppercase tracking-wider mb-4 flex items-center">
+                    <i class="fa-solid fa-layer-group mr-2"></i>
+                    Navigation
+                </h3>
+                <div class="space-y-1">
+                    <a href="#dashboard" class="sidebar-link flex items-center px-4 py-3 text-text-secondary rounded-lg">
+                        <i class="fa-solid fa-chart-line w-5 mr-3 text-cyan-glow"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#agents" class="sidebar-link flex items-center px-4 py-3 text-text-secondary rounded-lg">
+                        <i class="fa-solid fa-robot w-5 mr-3 text-cyan-glow"></i>
+                        <span>AI Agents</span>
+                    </a>
+                    <a href="#integrations" class="sidebar-link flex items-center px-4 py-3 text-cyan-glow bg-steel-dark rounded-lg border-l-3 border-cyan-glow">
+                        <i class="fa-solid fa-plug w-5 mr-3 text-cyan-glow"></i>
+                        <span>Integrations</span>
+                    </a>
+                    <a href="#analytics" class="sidebar-link flex items-center px-4 py-3 text-text-secondary rounded-lg">
+                        <i class="fa-solid fa-chart-pie w-5 mr-3 text-cyan-glow"></i>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="#workflows" class="sidebar-link flex items-center px-4 py-3 text-text-secondary rounded-lg">
+                        <i class="fa-solid fa-diagram-project w-5 mr-3 text-cyan-glow"></i>
+                        <span>Workflows</span>
+                    </a>
+                    <a href="#settings" class="sidebar-link flex items-center px-4 py-3 text-text-secondary rounded-lg">
+                        <i class="fa-solid fa-gear w-5 mr-3 text-cyan-glow"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mb-8">
+                <h3 class="orbitron text-sm font-bold text-cyan-glow uppercase tracking-wider mb-4 flex items-center">
+                    <i class="fa-solid fa-filter mr-2"></i>
+                    Filter
+                </h3>
+                <div class="space-y-3">
+                    <label class="flex items-center cursor-pointer px-4 py-2 hover:bg-steel-dark rounded-lg transition-all">
+                        <input type="checkbox" checked class="w-4 h-4 rounded bg-gunmetal border-2 border-steel-dark checked:bg-cyan-glow checked:border-cyan-glow">
+                        <span class="ml-3 text-sm">Connected</span>
+                    </label>
+                    <label class="flex items-center cursor-pointer px-4 py-2 hover:bg-steel-dark rounded-lg transition-all">
+                        <input type="checkbox" checked class="w-4 h-4 rounded bg-gunmetal border-2 border-steel-dark checked:bg-cyan-glow checked:border-cyan-glow">
+                        <span class="ml-3 text-sm">Available</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-cyan-glow to-cyan-teal rounded-xl p-6 glow-medium">
+                <i class="fa-solid fa-lightbulb text-3xl text-deep-space mb-3"></i>
+                <h4 class="orbitron font-bold text-deep-space mb-2">Need Help?</h4>
+                <p class="text-sm text-deep-space mb-4">Check our integration guides and documentation.</p>
+                <button class="bg-deep-space text-cyan-glow px-4 py-2 rounded-lg text-sm font-semibold w-full hover:bg-gunmetal transition-all">
+                    View Docs
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <main id="main-content" class="ml-80 flex-1 p-12">
+        <section id="page-header" class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h1 class="orbitron text-4xl font-bold gradient-text mb-3">Integrations</h1>
+                    <p class="text-lg text-text-secondary">Connect your favorite tools and services to enhance your AI workflow</p>
+                </div>
+                <button class="btn-primary px-6 py-3 rounded-lg font-semibold flex items-center space-x-2">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Request Integration</span>
+                </button>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <div class="relative flex-1 max-w-md">
+                    <i class="fa-solid fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-cyan-glow"></i>
+                    <input type="text" placeholder="Search integrations..." class="w-full bg-charcoal border border-steel-dark rounded-lg pl-12 pr-4 py-3 text-text-primary placeholder-text-muted focus:border-cyan-glow focus:outline-none transition-all glow-soft">
+                </div>
+                <div class="flex items-center space-x-2 bg-charcoal border border-steel-dark rounded-lg p-1">
+                    <button class="px-4 py-2 bg-cyan-glow text-deep-space rounded-md font-semibold text-sm">All</button>
+                    <button class="px-4 py-2 text-text-secondary rounded-md font-semibold text-sm hover:bg-steel-dark transition-all">Connected</button>
+                    <button class="px-4 py-2 text-text-secondary rounded-md font-semibold text-sm hover:bg-steel-dark transition-all">Available</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="connected-integrations" class="mb-16">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="orbitron text-2xl font-semibold flex items-center">
+                    <i class="fa-solid fa-check-circle text-green-500 mr-3"></i>
+                    Connected
+                    <span class="ml-3 text-base text-text-muted font-normal">(6)</span>
+                </h2>
+                <button class="text-cyan-glow text-sm font-semibold hover:underline">Manage All</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4">
+                <div id="integration-slack" class="integration-card connected rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-brands fa-slack text-3xl" style="color: #4A154B;"></i>
+                        </div>
+                        <div class="flex items-center text-xs font-semibold" style="color: #00e88c;">
+                            <i class="fa-solid fa-check-circle mr-1"></i>
+                            Connected
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Slack</h3>
+                    <p class="text-sm text-text-secondary mb-4">Send notifications and updates directly to your Slack channels</p>
+                    <div class="flex items-center space-x-2">
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            <i class="fa-solid fa-gear mr-2"></i>Settings
+                        </button>
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            Disconnect
+                        </button>
+                    </div>
+                </div>
+
+                <div id="integration-github" class="integration-card connected rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-brands fa-github text-3xl text-black"></i>
+                        </div>
+                        <div class="flex items-center text-xs font-semibold" style="color: #00e88c;">
+                            <i class="fa-solid fa-check-circle mr-1"></i>
+                            Connected
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">GitHub</h3>
+                    <p class="text-sm text-text-secondary mb-4">Sync repositories and automate code deployment workflows</p>
+                    <div class="flex items-center space-x-2">
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            <i class="fa-solid fa-gear mr-2"></i>Settings
+                        </button>
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            Disconnect
+                        </button>
+                    </div>
+                </div>
+
+                <div id="integration-google" class="integration-card connected rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-brands fa-google text-3xl" style="color: #4285F4;"></i>
+                        </div>
+                        <div class="flex items-center text-xs font-semibold" style="color: #00e88c;">
+                            <i class="fa-solid fa-check-circle mr-1"></i>
+                            Connected
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Google Workspace</h3>
+                    <p class="text-sm text-text-secondary mb-4">Access Gmail, Drive, Calendar and other Google services</p>
+                    <div class="flex items-center space-x-2">
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            <i class="fa-solid fa-gear mr-2"></i>Settings
+                        </button>
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            Disconnect
+                        </button>
+                    </div>
+                </div>
+
+                <div id="integration-stripe" class="integration-card connected rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-brands fa-stripe text-3xl" style="color: #635BFF;"></i>
+                        </div>
+                        <div class="flex items-center text-xs font-semibold" style="color: #00e88c;">
+                            <i class="fa-solid fa-check-circle mr-1"></i>
+                            Connected
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Stripe</h3>
+                    <p class="text-sm text-text-secondary mb-4">Process payments and manage subscription billing</p>
+                    <div class="flex items-center space-x-2">
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            <i class="fa-solid fa-gear mr-2"></i>Settings
+                        </button>
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            Disconnect
+                        </button>
+                    </div>
+                </div>
+
+                <div id="integration-salesforce" class="integration-card connected rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-brands fa-salesforce text-3xl" style="color: #00A1E0;"></i>
+                        </div>
+                        <div class="flex items-center text-xs font-semibold" style="color: #00e88c;">
+                            <i class="fa-solid fa-check-circle mr-1"></i>
+                            Connected
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Salesforce</h3>
+                    <p class="text-sm text-text-secondary mb-4">Sync customer data and automate CRM workflows</p>
+                    <div class="flex items-center space-x-2">
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            <i class="fa-solid fa-gear mr-2"></i>Settings
+                        </button>
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            Disconnect
+                        </button>
+                    </div>
+                </div>
+
+                <div id="integration-zapier" class="integration-card connected rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-bolt text-3xl" style="color: #FF4A00;"></i>
+                        </div>
+                        <div class="flex items-center text-xs font-semibold" style="color: #00e88c;">
+                            <i class="fa-solid fa-check-circle mr-1"></i>
+                            Connected
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Zapier</h3>
+                    <p class="text-sm text-text-secondary mb-4">Connect to 5000+ apps with automated workflows</p>
+                    <div class="flex items-center space-x-2">
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            <i class="fa-solid fa-gear mr-2"></i>Settings
+                        </button>
+                        <button class="flex-1 bg-steel-dark text-text-primary px-4 py-2 rounded-lg text-sm font-semibold hover:bg-steel-mid transition-all">
+                            Disconnect
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="available-integrations" class="mb-16">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="orbitron text-2xl font-semibold flex items-center">
+                    <i class="fa-solid fa-puzzle-piece text-cyan-glow mr-3"></i>
+                    Available Integrations
+                    <span class="ml-3 text-base text-text-muted font-normal">(12)</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4">
+                <div id="integration-notion" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-book text-3xl text-black"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Notion</h3>
+                    <p class="text-sm text-text-secondary mb-4">Sync notes, databases and documentation with Notion workspace</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+
+                <div id="integration-hubspot" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-chart-line text-3xl" style="color: #FF7A59;"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">HubSpot</h3>
+                    <p class="text-sm text-text-secondary mb-4">Integrate marketing automation and customer relationship tools</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+
+                <div id="integration-trello" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-brands fa-trello text-3xl" style="color: #0079BF;"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Trello</h3>
+                    <p class="text-sm text-text-secondary mb-4">Manage project boards and automate task workflows</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+
+                <div id="integration-asana" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-tasks text-3xl" style="color: #F06A6A;"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Asana</h3>
+                    <p class="text-sm text-text-secondary mb-4">Track work and collaborate on projects with your team</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+
+                <div id="integration-jira" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-brands fa-jira text-3xl" style="color: #0052CC;"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Jira</h3>
+                    <p class="text-sm text-text-secondary mb-4">Plan, track and release software with agile project management</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+
+                <div id="integration-mailchimp" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-brands fa-mailchimp text-3xl" style="color: #FFE01B;"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Mailchimp</h3>
+                    <p class="text-sm text-text-secondary mb-4">Create and send email campaigns to your audience</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+
+                <div id="integration-dropbox" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-brands fa-dropbox text-3xl" style="color: #0061FF;"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Dropbox</h3>
+                    <p class="text-sm text-text-secondary mb-4">Store and share files with cloud storage integration</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+
+                <div id="integration-zoom" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-video text-3xl" style="color: #2D8CFF;"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Zoom</h3>
+                    <p class="text-sm text-text-secondary mb-4">Schedule and manage video meetings and webinars</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+
+                <div id="integration-twilio" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-phone text-3xl" style="color: #F22F46;"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Twilio</h3>
+                    <p class="text-sm text-text-secondary mb-4">Send SMS notifications and voice calls programmatically</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+
+                <div id="integration-shopify" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-brands fa-shopify text-3xl" style="color: #96BF48;"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Shopify</h3>
+                    <p class="text-sm text-text-secondary mb-4">Sync products, orders and customer data from your store</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+
+                <div id="integration-airtable" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-database text-3xl" style="color: #FCB400;"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Airtable</h3>
+                    <p class="text-sm text-text-secondary mb-4">Organize data with flexible database and spreadsheet hybrid</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+
+                <div id="integration-figma" class="integration-card rounded-xl p-5 card-shadow">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-brands fa-figma text-3xl text-black"></i>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-lg font-semibold mb-2">Figma</h3>
+                    <p class="text-sm text-text-secondary mb-4">Import designs and collaborate on interface projects</p>
+                    <button class="w-full bg-cyan-glow text-deep-space px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cyan-teal transition-all">
+                        <i class="fa-solid fa-plug mr-2"></i>Connect
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="integration-info" class="mb-16">
+            <div class="grid grid-cols-2 gap-6">
+                <div class="bg-charcoal rounded-xl p-8 card-shadow glow-soft border border-steel-dark">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gunmetal rounded-lg flex items-center justify-center mr-4 glow-soft">
+                            <i class="fa-solid fa-code text-cyan-glow text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="orbitron text-xl font-semibold">Custom Integrations</h3>
+                            <p class="text-sm text-text-muted">Build your own with our API</p>
+                        </div>
+                    </div>
+                    <p class="text-text-secondary mb-6">Use our comprehensive REST API to build custom integrations tailored to your specific workflow needs. Access full documentation and code examples.</p>
+                    <button class="bg-steel-dark text-cyan-glow px-6 py-3 rounded-lg font-semibold border border-cyan-glow hover:bg-steel-mid transition-all glow-soft">
+                        <i class="fa-solid fa-book mr-2"></i>View API Docs
+                    </button>
+                </div>
+
+                <div class="bg-charcoal rounded-xl p-8 card-shadow glow-soft border border-steel-dark">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gunmetal rounded-lg flex items-center justify-center mr-4 glow-soft">
+                            <i class="fa-solid fa-webhook text-cyan-glow text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="orbitron text-xl font-semibold">Webhooks</h3>
+                            <p class="text-sm text-text-muted">Real-time event notifications</p>
+                        </div>
+                    </div>
+                    <p class="text-text-secondary mb-6">Set up webhooks to receive real-time notifications when events occur in your workspace. Perfect for building reactive automation workflows.</p>
+                    <button class="bg-steel-dark text-cyan-glow px-6 py-3 rounded-lg font-semibold border border-cyan-glow hover:bg-steel-mid transition-all glow-soft">
+                        <i class="fa-solid fa-plus mr-2"></i>Create Webhook
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

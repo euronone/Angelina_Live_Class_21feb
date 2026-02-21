@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.plot.ly/plotly-3.1.1.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e8;
+        }
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .jetbrains {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .gradient-text {
+            background: linear-gradient(180deg, #f0f0f5 0%, #c8c8d0 20%, #8a8a96 40%, #5a5a66 60%, #8a8a96 80%, #c8c8d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #1e1e24 0%, #141418 50%, #0a0a0f 100%);
+            border: 1px solid rgba(0, 200, 232, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #00c8e8 50%, transparent 100%);
+        }
+        .glow-soft {
+            box-shadow: 0 0 15px rgba(0, 200, 232, 0.12);
+        }
+        .glow-medium {
+            box-shadow: 0 0 20px rgba(0, 200, 232, 0.25);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .card-shadow-hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-space': '#0a0a0f',
+                        'charcoal': '#141418',
+                        'gunmetal': '#1e1e24',
+                        'steel-dark': '#2a2a32',
+                        'steel-mid': '#3a3a44',
+                        'steel-light': '#4a4a56',
+                        'cyan-glow': '#00c8e8',
+                        'cyan-teal': '#00a8b8',
+                        'text-primary': '#e0e0e8',
+                        'text-secondary': '#9090a0',
+                        'text-muted': '#606070',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-deep-space text-text-primary">
+
+<header id="header" class="fixed top-0 left-0 right-0 bg-charcoal border-b border-steel-dark z-50">
+    <div class="max-w-[1920px] mx-auto px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-12">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-cyan-glow to-cyan-teal rounded-lg flex items-center justify-center glow-medium">
+                    <i class="fa-solid fa-gem text-deep-space text-xl"></i>
+                </div>
+                <span class="orbitron text-2xl font-bold gradient-text">ANGELINA</span>
+            </div>
+            <nav class="flex items-center space-x-8">
+                <a href="#dashboard" class="text-cyan-glow font-semibold">Dashboard</a>
+                <a href="#commands" class="text-text-secondary hover:text-cyan-glow transition-all font-medium">Commands</a>
+                <a href="#memory" class="text-text-secondary hover:text-cyan-glow transition-all font-medium">Memory</a>
+                <a href="#analytics" class="text-text-secondary hover:text-cyan-glow transition-all font-medium">Analytics</a>
+                <a href="#settings" class="text-text-secondary hover:text-cyan-glow transition-all font-medium">Settings</a>
+            </nav>
+        </div>
+        <div class="flex items-center space-x-4">
+            <button class="w-10 h-10 bg-gunmetal rounded-lg flex items-center justify-center hover:bg-steel-mid glow-soft transition-all">
+                <i class="fa-solid fa-bell text-cyan-glow"></i>
+            </button>
+            <button class="w-10 h-10 bg-gunmetal rounded-lg flex items-center justify-center hover:bg-steel-mid glow-soft transition-all">
+                <i class="fa-solid fa-user text-cyan-glow"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="pt-24 px-8">
+    <div class="max-w-[1200px] mx-auto">
+        
+        <section id="page-header" class="mb-8">
+            <div class="flex items-center justify-between">
+                <h1 class="orbitron text-4xl font-bold gradient-text">Dashboard</h1>
+                <div class="flex items-center space-x-4">
+                    <select class="bg-gunmetal border border-steel-dark rounded-lg px-4 py-2.5 text-text-primary focus:border-cyan-glow focus:outline-none transition-all glow-soft">
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last 90 Days</option>
+                        <option>Custom Range</option>
+                    </select>
+                    <button class="bg-cyan-glow text-deep-space px-6 py-2.5 rounded-lg font-semibold flex items-center space-x-2 hover:bg-cyan-teal transition-all glow-medium">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Export</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats-grid" class="mb-8">
+            <div class="grid grid-cols-4 gap-4">
+                
+                <div class="stat-card rounded-xl p-5 transition-all hover:card-shadow-hover cursor-pointer">
+                    <div class="text-text-muted text-xs uppercase tracking-wider mb-2">COMMANDS</div>
+                    <div class="orbitron text-3xl font-bold text-text-primary mb-2">127</div>
+                    <div class="flex items-center text-xs">
+                        <i class="fa-solid fa-arrow-up text-green-500 mr-1"></i>
+                        <span style="color: #00e88c;">+12% vs last week</span>
+                    </div>
+                </div>
+
+                <div class="stat-card rounded-xl p-5 transition-all hover:card-shadow-hover cursor-pointer">
+                    <div class="text-text-muted text-xs uppercase tracking-wider mb-2">COST TODAY</div>
+                    <div class="orbitron text-3xl font-bold text-text-primary mb-2">₹342</div>
+                    <div class="flex items-center text-xs">
+                        <i class="fa-solid fa-arrow-down" style="color: #e84040;" class="mr-1"></i>
+                        <span style="color: #e84040;">-8% vs yesterday</span>
+                    </div>
+                </div>
+
+                <div class="stat-card rounded-xl p-5 transition-all hover:card-shadow-hover cursor-pointer">
+                    <div class="text-text-muted text-xs uppercase tracking-wider mb-2">SUCCESS RATE</div>
+                    <div class="orbitron text-3xl font-bold text-text-primary mb-2">94%</div>
+                    <div class="flex items-center text-xs">
+                        <i class="fa-solid fa-arrow-up text-green-500 mr-1"></i>
+                        <span style="color: #00e88c;">+3% improvement</span>
+                    </div>
+                </div>
+
+                <div class="stat-card rounded-xl p-5 transition-all hover:card-shadow-hover cursor-pointer">
+                    <div class="text-text-muted text-xs uppercase tracking-wider mb-2">VOICE MINUTES</div>
+                    <div class="orbitron text-3xl font-bold text-text-primary mb-2">45 min</div>
+                    <div class="flex items-center text-xs">
+                        <i class="fa-solid fa-arrow-up text-green-500 mr-1"></i>
+                        <span style="color: #00e88c;">+18 min today</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="charts-section" class="mb-8">
+            <div class="bg-charcoal rounded-xl p-6 card-shadow glow-soft border border-steel-dark">
+                <h2 class="orbitron text-lg font-semibold mb-4">Cost Breakdown (Last 7 Days)</h2>
+                <div id="costChart" style="height: 280px;"></div>
+            </div>
+        </section>
+
+        <section id="bottom-cards" class="grid grid-cols-2 gap-6 mb-8">
+            
+            <div class="bg-charcoal rounded-xl p-6 card-shadow glow-soft border border-steel-dark">
+                <h2 class="orbitron text-lg font-semibold mb-6">Tool Usage</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-text-secondary">Voice Recognition</span>
+                            <span class="text-sm font-semibold text-cyan-glow">78%</span>
+                        </div>
+                        <div class="w-full h-2 bg-steel-dark rounded-full overflow-hidden">
+                            <div class="h-full bg-cyan-glow rounded-full glow-soft" style="width: 78%;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-text-secondary">Text Analysis</span>
+                            <span class="text-sm font-semibold text-cyan-glow">65%</span>
+                        </div>
+                        <div class="w-full h-2 bg-steel-dark rounded-full overflow-hidden">
+                            <div class="h-full bg-cyan-glow rounded-full glow-soft" style="width: 65%;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-text-secondary">Image Processing</span>
+                            <span class="text-sm font-semibold text-cyan-glow">52%</span>
+                        </div>
+                        <div class="w-full h-2 bg-steel-dark rounded-full overflow-hidden">
+                            <div class="h-full bg-cyan-glow rounded-full glow-soft" style="width: 52%;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-text-secondary">Code Generation</span>
+                            <span class="text-sm font-semibold text-cyan-glow">43%</span>
+                        </div>
+                        <div class="w-full h-2 bg-steel-dark rounded-full overflow-hidden">
+                            <div class="h-full bg-cyan-glow rounded-full glow-soft" style="width: 43%;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-text-secondary">Data Extraction</span>
+                            <span class="text-sm font-semibold text-cyan-glow">38%</span>
+                        </div>
+                        <div class="w-full h-2 bg-steel-dark rounded-full overflow-hidden">
+                            <div class="h-full bg-cyan-glow rounded-full glow-soft" style="width: 38%;"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="bg-charcoal rounded-xl p-6 card-shadow glow-soft border border-steel-dark">
+                <h2 class="orbitron text-lg font-semibold mb-6">Recent Memory Items</h2>
+                <div class="space-y-4">
+                    
+                    <div class="flex items-start">
+                        <div class="w-2 h-2 bg-cyan-glow rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <p class="text-sm text-text-secondary line-clamp-1">User preferences updated for voice command sensitivity</p>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="w-2 h-2 bg-cyan-glow rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <p class="text-sm text-text-secondary line-clamp-1">API integration completed for third-party analytics platform</p>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="w-2 h-2 bg-cyan-glow rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <p class="text-sm text-text-secondary line-clamp-1">Custom workflow automation saved: Daily report generation</p>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="w-2 h-2 bg-cyan-glow rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <p class="text-sm text-text-secondary line-clamp-1">New team member added with admin permissions granted</p>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="w-2 h-2 bg-cyan-glow rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <p class="text-sm text-text-secondary line-clamp-1">System backup completed successfully at 03:00 AM UTC</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+<script>
+window.addEventListener('load', function() {
+    try {
+        var data = [{
+            type: 'bar',
+            x: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            y: [285, 320, 298, 342, 310, 275, 290],
+            marker: {
+                color: '#00c8e8',
+                opacity: 0.8
+            }
+        }];
+
+        var layout = {
+            title: { text: '', font: { size: 0 } },
+            xaxis: { 
+                title: '',
+                gridcolor: '#2a2a32',
+                color: '#606070'
+            },
+            yaxis: { 
+                title: 'Cost (₹)',
+                gridcolor: '#2a2a32',
+                color: '#606070'
+            },
+            margin: { t: 20, r: 20, b: 40, l: 60 },
+            plot_bgcolor: '#141418',
+            paper_bgcolor: '#141418',
+            showlegend: false,
+            shapes: [{
+                type: 'line',
+                x0: 0,
+                x1: 1,
+                xref: 'paper',
+                y0: 300,
+                y1: 300,
+                line: {
+                    color: '#e8a800',
+                    width: 2,
+                    dash: 'dash'
+                }
+            }]
+        };
+
+        var config = {
+            responsive: true,
+            displayModeBar: false,
+            displaylogo: false
+        };
+
+        Plotly.newPlot('costChart', data, layout, config);
+    } catch(e) {
+        document.getElementById('costChart').innerHTML = '<div class="flex items-center justify-center h-full text-text-muted">Chart loading error</div>';
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .font-jetbrains {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .metallic-gradient {
+            background: linear-gradient(180deg, #f0f0f5 0%, #c8c8d0 20%, #8a8a96 40%, #5a5a66 60%, #8a8a96 80%, #c8c8d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glow-soft {
+            box-shadow: 0 0 15px rgba(0, 200, 232, 0.12);
+        }
+        
+        .glow-medium {
+            box-shadow: 0 0 20px rgba(0, 200, 232, 0.25);
+        }
+        
+        .glow-large {
+            box-shadow: 0 0 30px rgba(0, 200, 232, 0.4);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .bg-deep-space { background-color: #0a0a0f; }
+        .bg-charcoal { background-color: #141418; }
+        .bg-gunmetal { background-color: #1e1e24; }
+        .bg-steel-dark { background-color: #2a2a32; }
+        .bg-steel-mid { background-color: #3a3a44; }
+        .bg-steel-light { background-color: #4a4a56; }
+        
+        .text-cyan-glow { color: #00c8e8; }
+        .text-cyan-teal { color: #00a8b8; }
+        .text-primary { color: #e0e0e8; }
+        .text-secondary { color: #9090a0; }
+        .text-muted { color: #606070; }
+        
+        .border-steel-dark { border-color: #2a2a32; }
+        .border-steel-mid { border-color: #3a3a44; }
+        .border-cyan-glow { border-color: #00c8e8; }
+        
+        .toggle-track {
+            transition: background-color 0.3s;
+        }
+        
+        .toggle-thumb {
+            transition: transform 0.3s;
+        }
+        
+        .toggle-active .toggle-thumb {
+            transform: translateX(24px);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-space': '#0a0a0f',
+                        'charcoal': '#141418',
+                        'gunmetal': '#1e1e24',
+                        'steel-dark': '#2a2a32',
+                        'steel-mid': '#3a3a44',
+                        'steel-light': '#4a4a56',
+                        'cyan-glow': '#00c8e8',
+                        'cyan-teal': '#00a8b8',
+                        'text-primary': '#e0e0e8',
+                        'text-secondary': '#9090a0',
+                        'text-muted': '#606070',
+                        'success': '#00e88c',
+                        'warning': '#e8a800',
+                        'error': '#e84040'
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'inter': ['Inter', 'system-ui', 'sans-serif'],
+                        'jetbrains': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-deep-space text-text-primary">
+
+<header id="header" class="bg-gunmetal border-b border-steel-dark sticky top-0 z-50">
+    <div class="px-4 py-3 flex items-center justify-between">
+        <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-charcoal hover:bg-steel-mid active:bg-steel-light transition-all">
+            <i class="fa-solid fa-arrow-left text-cyan-glow text-lg"></i>
+        </button>
+        <h1 class="font-orbitron text-base font-bold text-text-primary">Settings</h1>
+        <div class="w-10"></div>
+    </div>
+</header>
+
+<main class="pb-20">
+
+<section id="profile-card" class="px-4 pt-6 pb-4">
+    <div class="bg-charcoal rounded-xl p-4 card-shadow border border-steel-dark">
+        <div class="flex items-center gap-4">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="Profile" class="w-14 h-14 rounded-full border-2 border-cyan-glow glow-medium flex-shrink-0">
+            <div class="flex-1 min-w-0">
+                <h2 class="text-lg font-semibold text-text-primary mb-1">Sarah Chen</h2>
+                <p class="text-sm text-text-secondary truncate">sarah.chen@example.com</p>
+            </div>
+            <button class="flex items-center gap-1 text-cyan-glow hover:text-cyan-teal transition-colors">
+                <span class="text-sm font-medium">Edit</span>
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="account-settings" class="px-4 pb-6">
+    <h3 class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3 px-2">ACCOUNT</h3>
+    <div class="bg-charcoal rounded-xl overflow-hidden card-shadow">
+        <button class="w-full flex items-center justify-between px-4 h-14 border-b border-steel-dark hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-user text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Personal Information</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 border-b border-steel-dark hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-lock text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Password & Security</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 border-b border-steel-dark hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-shield-halved text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Privacy</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-credit-card text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Payment Methods</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+    </div>
+</section>
+
+<section id="preferences" class="px-4 pb-6">
+    <h3 class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3 px-2">PREFERENCES</h3>
+    <div class="bg-charcoal rounded-xl overflow-hidden card-shadow">
+        <div class="flex items-center justify-between px-4 h-14 border-b border-steel-dark">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-bell text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Notifications</span>
+            </div>
+            <button class="toggle-track w-12 h-6 bg-cyan-glow rounded-full relative glow-soft toggle-active" onclick="toggleSwitch(this)">
+                <div class="toggle-thumb w-5 h-5 bg-deep-space rounded-full absolute right-0.5 top-0.5"></div>
+            </button>
+        </div>
+        
+        <div class="flex items-center justify-between px-4 h-14 border-b border-steel-dark">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-moon text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Dark Mode</span>
+            </div>
+            <button class="toggle-track w-12 h-6 bg-cyan-glow rounded-full relative glow-soft toggle-active" onclick="toggleSwitch(this)">
+                <div class="toggle-thumb w-5 h-5 bg-deep-space rounded-full absolute right-0.5 top-0.5"></div>
+            </button>
+        </div>
+        
+        <div class="flex items-center justify-between px-4 h-14 border-b border-steel-dark">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-volume-high text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Sound Effects</span>
+            </div>
+            <button class="toggle-track w-12 h-6 bg-steel-dark rounded-full relative" onclick="toggleSwitch(this)">
+                <div class="toggle-thumb w-5 h-5 bg-text-muted rounded-full absolute left-0.5 top-0.5"></div>
+            </button>
+        </div>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 border-b border-steel-dark hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-language text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Language</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-sm text-text-secondary">English</span>
+                <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+            </div>
+        </button>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-microphone text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Voice Settings</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+    </div>
+</section>
+
+<section id="app-settings" class="px-4 pb-6">
+    <h3 class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3 px-2">APP</h3>
+    <div class="bg-charcoal rounded-xl overflow-hidden card-shadow">
+        <button class="w-full flex items-center justify-between px-4 h-14 border-b border-steel-dark hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-database text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Storage & Data</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-sm text-text-secondary">2.4 GB</span>
+                <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+            </div>
+        </button>
+        
+        <div class="flex items-center justify-between px-4 h-14 border-b border-steel-dark">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-wifi text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Download on WiFi Only</span>
+            </div>
+            <button class="toggle-track w-12 h-6 bg-cyan-glow rounded-full relative glow-soft toggle-active" onclick="toggleSwitch(this)">
+                <div class="toggle-thumb w-5 h-5 bg-deep-space rounded-full absolute right-0.5 top-0.5"></div>
+            </button>
+        </div>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 border-b border-steel-dark hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-rotate text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">App Version</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-sm text-text-secondary">2.0.1</span>
+                <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+            </div>
+        </button>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-circle-info text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">About</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+    </div>
+</section>
+
+<section id="support" class="px-4 pb-6">
+    <h3 class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3 px-2">SUPPORT</h3>
+    <div class="bg-charcoal rounded-xl overflow-hidden card-shadow">
+        <button class="w-full flex items-center justify-between px-4 h-14 border-b border-steel-dark hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-circle-question text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Help Center</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 border-b border-steel-dark hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-comments text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Contact Support</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 border-b border-steel-dark hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-file-lines text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Terms of Service</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-lock text-cyan-glow text-sm"></i>
+                <span class="text-sm text-text-primary">Privacy Policy</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+    </div>
+</section>
+
+<section id="danger-zone" class="px-4 pb-6">
+    <h3 class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3 px-2">DANGER ZONE</h3>
+    <div class="bg-charcoal rounded-xl overflow-hidden card-shadow">
+        <button class="w-full flex items-center justify-between px-4 h-14 border-b border-steel-dark hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-trash-can text-warning text-sm"></i>
+                <span class="text-sm text-warning">Clear Cache</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 border-b border-steel-dark hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-arrow-right-from-bracket text-error text-sm"></i>
+                <span class="text-sm text-error">Sign Out</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+        
+        <button class="w-full flex items-center justify-between px-4 h-14 hover:bg-steel-mid active:bg-steel-light transition-all">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-user-xmark text-error text-sm"></i>
+                <span class="text-sm text-error">Delete Account</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+        </button>
+    </div>
+</section>
+
+<section id="widget-preview" class="px-4 pb-12">
+    <h3 class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3 px-2">HOME SCREEN WIDGET</h3>
+    <div class="flex justify-center">
+        <div class="w-28 h-28 bg-charcoal rounded-2xl p-3 card-shadow border border-cyan-glow" style="border-color: rgba(0, 200, 232, 0.2);">
+            <div class="flex flex-col h-full">
+                <div class="font-orbitron text-xs font-semibold text-cyan-glow mb-2">ANGELINA</div>
+                <div class="h-px bg-steel-dark mb-auto"></div>
+                <div class="flex items-center justify-center flex-1">
+                    <div class="w-8 h-8 rounded-full bg-cyan-glow flex items-center justify-center glow-soft">
+                        <i class="fa-solid fa-microphone text-deep-space text-sm"></i>
+                    </div>
+                </div>
+                <div class="text-center text-xs text-text-muted mt-auto" style="font-size: 10px;">Tap to speak</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<div class="fixed bottom-6 right-4 z-50">
+    <button class="w-14 h-14 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center glow-large hover:scale-110 active:scale-95 transition-all shadow-lg">
+        <i class="fa-solid fa-microphone text-deep-space text-xl"></i>
+    </button>
+</div>
+
+<script>
+function toggleSwitch(button) {
+    button.classList.toggle('toggle-active');
+    
+    if (button.classList.contains('toggle-active')) {
+        button.classList.remove('bg-steel-dark');
+        button.classList.add('bg-cyan-glow', 'glow-soft');
+        const thumb = button.querySelector('.toggle-thumb');
+        thumb.classList.remove('bg-text-muted');
+        thumb.classList.add('bg-deep-space');
+    } else {
+        button.classList.remove('bg-cyan-glow', 'glow-soft');
+        button.classList.add('bg-steel-dark');
+        const thumb = button.querySelector('.toggle-thumb');
+        thumb.classList.remove('bg-deep-space');
+        thumb.classList.add('bg-text-muted');
+    }
+}
+</script>
+
+</body>
+</html>

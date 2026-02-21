@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e8;
+        }
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .jetbrains {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .gradient-text {
+            background: linear-gradient(180deg, #f0f0f5 0%, #c8c8d0 20%, #8a8a96 40%, #5a5a66 60%, #8a8a96 80%, #c8c8d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glow-soft {
+            box-shadow: 0 0 15px rgba(0, 200, 232, 0.12);
+        }
+        .glow-medium {
+            box-shadow: 0 0 20px rgba(0, 200, 232, 0.25);
+        }
+        .glow-strong {
+            box-shadow: 0 0 30px rgba(0, 200, 232, 0.4);
+        }
+        .avatar-glow {
+            box-shadow: 0 0 10px rgba(0, 200, 232, 0.2);
+        }
+        .input-focus:focus {
+            border-color: rgba(0, 200, 232, 0.4);
+            box-shadow: 0 0 15px rgba(0, 200, 232, 0.15);
+            outline: none;
+        }
+        .nav-item {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-item:hover {
+            color: #00c8e8;
+        }
+        .nav-item.active {
+            color: #e0e0e8;
+        }
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #00c8e8;
+            box-shadow: 0 0 8px rgba(0, 200, 232, 0.4);
+        }
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-4px); }
+        }
+        .voice-bar {
+            animation: voiceWave 0.5s infinite ease-in-out;
+        }
+        .voice-bar:nth-child(1) { animation-delay: 0s; }
+        .voice-bar:nth-child(2) { animation-delay: 0.05s; }
+        .voice-bar:nth-child(3) { animation-delay: 0.1s; }
+        .voice-bar:nth-child(4) { animation-delay: 0.15s; }
+        .voice-bar:nth-child(5) { animation-delay: 0.2s; }
+        .voice-bar:nth-child(6) { animation-delay: 0.25s; }
+        .voice-bar:nth-child(7) { animation-delay: 0.3s; }
+        .voice-bar:nth-child(8) { animation-delay: 0.35s; }
+        @keyframes voiceWave {
+            0%, 100% { height: 8px; }
+            50% { height: 24px; }
+        }
+        .pulse-glow {
+            animation: pulseGlow 1.5s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 200, 232, 0.25); }
+            50% { box-shadow: 0 0 40px rgba(0, 200, 232, 0.5); }
+        }
+        .quick-action:hover {
+            border-color: rgba(0, 200, 232, 0.3);
+            color: #00c8e8;
+        }
+        .input-gradient {
+            background: linear-gradient(to top, #0a0a0f 0%, transparent 100%);
+        }
+        .activity-item:hover {
+            background: #1e1e24;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-space': '#0a0a0f',
+                        'charcoal': '#141418',
+                        'gunmetal': '#1e1e24',
+                        'steel-dark': '#2a2a32',
+                        'steel-mid': '#3a3a44',
+                        'steel-light': '#4a4a56',
+                        'cyan-glow': '#00c8e8',
+                        'cyan-teal': '#00a8b8',
+                        'text-primary': '#e0e0e8',
+                        'text-secondary': '#9090a0',
+                        'text-muted': '#606070',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-deep-space text-text-primary">
+
+<header id="header" class="fixed top-0 left-0 right-0 h-16 bg-charcoal border-b border-steel-dark z-50 flex items-center">
+    <div class="w-full px-6 flex items-center justify-between">
+        <div class="flex items-center space-x-12">
+            <div class="orbitron text-2xl font-bold gradient-text">ANGELINA</div>
+            <nav class="flex items-center space-x-8">
+                <a href="#" class="nav-item active text-sm font-medium text-text-secondary pb-2">Activity</a>
+                <a href="#" class="nav-item text-sm font-medium text-text-secondary pb-2">Dashboard</a>
+                <a href="#" class="nav-item text-sm font-medium text-text-secondary pb-2">Settings</a>
+            </nav>
+        </div>
+        <div class="flex items-center space-x-4">
+            <button class="w-10 h-10 bg-gunmetal rounded-lg flex items-center justify-center hover:bg-steel-mid transition-all glow-soft">
+                <i class="fa-solid fa-bell text-cyan-glow"></i>
+            </button>
+            <div class="flex items-center space-x-2">
+                <div class="w-2 h-2 rounded-full bg-green-500" style="box-shadow: 0 0 8px rgba(0, 232, 140, 0.6);"></div>
+                <span class="text-xs text-text-secondary">Connected</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="flex pt-16 h-screen">
+    <div id="chat-area" class="flex-1 flex flex-col">
+        <div id="messages-container" class="flex-1 overflow-y-auto px-6 py-6 space-y-4">
+            
+            <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center border-2 avatar-glow flex-shrink-0" style="border-color: rgba(0, 200, 232, 0.3);">
+                    <i class="fa-solid fa-gem text-deep-space text-sm"></i>
+                </div>
+                <div class="flex flex-col max-w-[70%]">
+                    <div class="bg-charcoal border border-steel-dark rounded-2xl rounded-tl-sm px-4 py-3">
+                        <p class="text-base leading-relaxed">Hello! I'm Angelina, your AI assistant. How can I help you today?</p>
+                    </div>
+                    <span class="text-xs text-text-muted mt-1 ml-2">2:34 PM</span>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3 justify-end">
+                <div class="flex flex-col max-w-[70%] items-end">
+                    <div class="px-4 py-3 rounded-2xl rounded-tr-sm" style="background: linear-gradient(135deg, #1e1e24 0%, #141418 100%); border: 1px solid rgba(0, 200, 232, 0.2);">
+                        <p class="text-base leading-relaxed">Can you help me check my email and summarize any important messages?</p>
+                    </div>
+                    <span class="text-xs text-text-muted mt-1 mr-2">2:35 PM</span>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-steel-mid flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-user text-cyan-glow text-sm"></i>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center border-2 avatar-glow flex-shrink-0" style="border-color: rgba(0, 200, 232, 0.3);">
+                    <i class="fa-solid fa-gem text-deep-space text-sm"></i>
+                </div>
+                <div class="flex flex-col max-w-[70%]">
+                    <div class="bg-charcoal border border-steel-dark rounded-2xl rounded-tl-sm px-4 py-3">
+                        <p class="text-base leading-relaxed mb-3">I've checked your inbox. You have 3 important emails:</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-gunmetal rounded-lg p-3 border border-steel-dark">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-semibold text-cyan-glow">Project Update</span>
+                                    <span class="text-xs text-text-muted">1 hour ago</span>
+                                </div>
+                                <p class="text-text-secondary">Team needs approval for Q4 budget allocation</p>
+                            </div>
+                            <div class="bg-gunmetal rounded-lg p-3 border border-steel-dark">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-semibold text-cyan-glow">Client Meeting</span>
+                                    <span class="text-xs text-text-muted">3 hours ago</span>
+                                </div>
+                                <p class="text-text-secondary">Rescheduled to tomorrow at 3 PM</p>
+                            </div>
+                            <div class="bg-gunmetal rounded-lg p-3 border border-steel-dark">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-semibold text-cyan-glow">System Alert</span>
+                                    <span class="text-xs text-text-muted">5 hours ago</span>
+                                </div>
+                                <p class="text-text-secondary">Server maintenance scheduled for this weekend</p>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-xs text-text-muted mt-1 ml-2">2:36 PM</span>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center border-2 avatar-glow flex-shrink-0" style="border-color: rgba(0, 200, 232, 0.3);">
+                    <i class="fa-solid fa-gem text-deep-space text-sm"></i>
+                </div>
+                <div class="flex flex-col max-w-[70%]">
+                    <div class="bg-charcoal border border-steel-dark rounded-2xl rounded-tl-sm px-4 py-3">
+                        <div class="flex items-center space-x-4 mb-2">
+                            <div class="flex space-x-1">
+                                <div class="voice-bar w-1 bg-gradient-to-t from-cyan-glow to-cyan-teal rounded-full"></div>
+                                <div class="voice-bar w-1 bg-gradient-to-t from-cyan-glow to-cyan-teal rounded-full"></div>
+                                <div class="voice-bar w-1 bg-gradient-to-t from-cyan-glow to-cyan-teal rounded-full"></div>
+                                <div class="voice-bar w-1 bg-gradient-to-t from-cyan-glow to-cyan-teal rounded-full"></div>
+                                <div class="voice-bar w-1 bg-gradient-to-t from-cyan-glow to-cyan-teal rounded-full"></div>
+                                <div class="voice-bar w-1 bg-gradient-to-t from-cyan-glow to-cyan-teal rounded-full"></div>
+                                <div class="voice-bar w-1 bg-gradient-to-t from-cyan-glow to-cyan-teal rounded-full"></div>
+                                <div class="voice-bar w-1 bg-gradient-to-t from-cyan-glow to-cyan-teal rounded-full"></div>
+                            </div>
+                            <span class="text-sm text-cyan-glow">Speaking...</span>
+                        </div>
+                        <p class="text-base leading-relaxed">Would you like me to draft responses to any of these emails?</p>
+                    </div>
+                    <span class="text-xs text-text-muted mt-1 ml-2">2:36 PM</span>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center border-2 avatar-glow flex-shrink-0" style="border-color: rgba(0, 200, 232, 0.3);">
+                    <i class="fa-solid fa-gem text-deep-space text-sm"></i>
+                </div>
+                <div class="flex flex-col max-w-[70%]">
+                    <div class="bg-charcoal border border-steel-dark rounded-2xl rounded-tl-sm px-4 py-3">
+                        <div class="flex items-center space-x-2">
+                            <div class="typing-dot w-2 h-2 rounded-full bg-cyan-glow"></div>
+                            <div class="typing-dot w-2 h-2 rounded-full bg-cyan-glow"></div>
+                            <div class="typing-dot w-2 h-2 rounded-full bg-cyan-glow"></div>
+                            <span class="text-sm text-text-secondary italic ml-2">Thinking...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="input-area" class="border-t border-steel-dark input-gradient">
+            <div class="px-6 pt-4 pb-6">
+                <div class="flex items-end space-x-3 mb-3">
+                    <div class="flex-1 relative">
+                        <input 
+                            type="text" 
+                            placeholder="Type a message or speak..." 
+                            class="w-full h-12 bg-charcoal border border-steel-dark rounded-full px-5 pl-12 text-base text-text-primary placeholder-text-muted input-focus transition-all"
+                        />
+                        <button class="absolute left-4 top-1/2 transform -translate-y-1/2 text-text-muted hover:text-cyan-glow transition-all">
+                            <i class="fa-solid fa-paperclip text-lg"></i>
+                        </button>
+                    </div>
+                    <button class="w-16 h-16 bg-gunmetal rounded-full flex items-center justify-center border-2 glow-medium hover:glow-strong transition-all flex-shrink-0" style="border-color: rgba(0, 200, 232, 0.3);">
+                        <i class="fa-solid fa-microphone text-cyan-glow text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="flex items-center space-x-2 overflow-x-auto pb-2">
+                    <button class="quick-action bg-gunmetal border border-steel-dark rounded-full px-3 py-1.5 text-xs text-text-secondary whitespace-nowrap transition-all flex items-center space-x-2 flex-shrink-0">
+                        <i class="fa-solid fa-envelope text-sm"></i>
+                        <span>Check Email</span>
+                    </button>
+                    <button class="quick-action bg-gunmetal border border-steel-dark rounded-full px-3 py-1.5 text-xs text-text-secondary whitespace-nowrap transition-all flex items-center space-x-2 flex-shrink-0">
+                        <i class="fa-solid fa-tasks text-sm"></i>
+                        <span>Tasks</span>
+                    </button>
+                    <button class="quick-action bg-gunmetal border border-steel-dark rounded-full px-3 py-1.5 text-xs text-text-secondary whitespace-nowrap transition-all flex items-center space-x-2 flex-shrink-0">
+                        <i class="fa-solid fa-calendar text-sm"></i>
+                        <span>Calendar</span>
+                    </button>
+                    <button class="quick-action bg-gunmetal border border-steel-dark rounded-full px-3 py-1.5 text-xs text-text-secondary whitespace-nowrap transition-all flex items-center space-x-2 flex-shrink-0">
+                        <i class="fa-solid fa-dollar-sign text-sm"></i>
+                        <span>Costs</span>
+                    </button>
+                    <button class="quick-action bg-gunmetal border border-steel-dark rounded-full px-3 py-1.5 text-xs text-text-secondary whitespace-nowrap transition-all flex items-center space-x-2 flex-shrink-0">
+                        <i class="fa-solid fa-chart-line text-sm"></i>
+                        <span>Analytics</span>
+                    </button>
+                    <button class="quick-action bg-gunmetal border border-steel-dark rounded-full px-3 py-1.5 text-xs text-text-secondary whitespace-nowrap transition-all flex items-center space-x-2 flex-shrink-0">
+                        <i class="fa-solid fa-file-alt text-sm"></i>
+                        <span>Documents</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <aside id="activity-panel" class="w-80 bg-charcoal border-l border-steel-dark overflow-y-auto">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="orbitron text-lg font-semibold">Activity Feed</h2>
+                <button class="w-8 h-8 bg-gunmetal rounded-lg flex items-center justify-center hover:bg-steel-mid transition-all">
+                    <i class="fa-solid fa-filter text-cyan-glow text-sm"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <div class="activity-item bg-gunmetal rounded-lg p-4 border border-steel-dark transition-all cursor-pointer">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-cyan-glow to-cyan-teal rounded-lg flex items-center justify-center flex-shrink-0 glow-soft">
+                            <i class="fa-solid fa-envelope text-deep-space"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-semibold text-sm">Email Checked</span>
+                                <span class="text-xs text-text-muted">2m ago</span>
+                            </div>
+                            <p class="text-xs text-text-secondary">Found 3 important messages</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-item bg-gunmetal rounded-lg p-4 border border-steel-dark transition-all cursor-pointer">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0" style="box-shadow: 0 0 15px rgba(0, 232, 140, 0.2);">
+                            <i class="fa-solid fa-check text-white"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-semibold text-sm">Task Completed</span>
+                                <span class="text-xs text-text-muted">15m ago</span>
+                            </div>
+                            <p class="text-xs text-text-secondary">Weekly report submitted</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-item bg-gunmetal rounded-lg p-4 border border-steel-dark transition-all cursor-pointer">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-lg flex items-center justify-center flex-shrink-0" style="box-shadow: 0 0 15px rgba(232, 168, 0, 0.2);">
+                            <i class="fa-solid fa-calendar text-white"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-semibold text-sm">Meeting Reminder</span>
+                                <span class="text-xs text-text-muted">1h ago</span>
+                            </div>
+                            <p class="text-xs text-text-secondary">Team sync at 3:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-item bg-gunmetal rounded-lg p-4 border border-steel-dark transition-all cursor-pointer">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-cyan-glow to-cyan-teal rounded-lg flex items-center justify-center flex-shrink-0 glow-soft">
+                            <i class="fa-solid fa-chart-line text-deep-space"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-semibold text-sm">Analytics Update</span>
+                                <span class="text-xs text-text-muted">2h ago</span>
+                            </div>
+                            <p class="text-xs text-text-secondary">Monthly metrics ready</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-item bg-gunmetal rounded-lg p-4 border border-steel-dark transition-all cursor-pointer">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0" style="box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);">
+                            <i class="fa-solid fa-file-alt text-white"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-semibold text-sm">Document Shared</span>
+                                <span class="text-xs text-text-muted">3h ago</span>
+                            </div>
+                            <p class="text-xs text-text-secondary">Q4 Strategy.pdf</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-item bg-gunmetal rounded-lg p-4 border border-steel-dark transition-all cursor-pointer">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-red-600 rounded-lg flex items-center justify-center flex-shrink-0" style="box-shadow: 0 0 15px rgba(232, 64, 64, 0.2);">
+                            <i class="fa-solid fa-exclamation text-white"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-semibold text-sm">System Alert</span>
+                                <span class="text-xs text-text-muted">5h ago</span>
+                            </div>
+                            <p class="text-xs text-text-secondary">Server maintenance scheduled</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <h3 class="orbitron text-sm font-semibold text-cyan-glow mb-4">Quick Stats</h3>
+                <div class="space-y-3">
+                    <div class="bg-gunmetal rounded-lg p-4 border border-steel-dark">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs text-text-secondary">Tasks Today</span>
+                            <span class="text-lg font-bold text-cyan-glow">8/12</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-steel-dark rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-cyan-glow to-cyan-teal rounded-full" style="width: 67%; box-shadow: 0 0 8px rgba(0, 200, 232, 0.4);"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gunmetal rounded-lg p-4 border border-steel-dark">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs text-text-secondary">Unread Messages</span>
+                            <span class="text-lg font-bold text-cyan-glow">23</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-xs text-text-muted">
+                            <i class="fa-solid fa-arrow-up text-green-500"></i>
+                            <span>+5 from yesterday</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-gunmetal rounded-lg p-4 border border-steel-dark">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs text-text-secondary">Meetings This Week</span>
+                            <span class="text-lg font-bold text-cyan-glow">14</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-xs text-text-muted">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>Next in 2 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script>
+window.addEventListener('load', function() {
+    const messagesContainer = document.getElementById('messages-container');
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+});
+</script>
+
+</body>
+</html>

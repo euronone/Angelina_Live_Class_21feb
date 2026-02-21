@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angelina Design System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .font-jetbrains {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .metallic-gradient {
+            background: linear-gradient(180deg, #f0f0f5 0%, #c8c8d0 20%, #8a8a96 40%, #5a5a66 60%, #8a8a96 80%, #c8c8d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glow-soft {
+            box-shadow: 0 0 15px rgba(0, 200, 232, 0.12);
+        }
+        
+        .glow-medium {
+            box-shadow: 0 0 20px rgba(0, 200, 232, 0.25);
+        }
+        
+        .glow-large {
+            box-shadow: 0 0 30px rgba(0, 200, 232, 0.4);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-shadow-hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .bg-deep-space { background-color: #0a0a0f; }
+        .bg-charcoal { background-color: #141418; }
+        .bg-gunmetal { background-color: #1e1e24; }
+        .bg-steel-dark { background-color: #2a2a32; }
+        .bg-steel-mid { background-color: #3a3a44; }
+        .bg-steel-light { background-color: #4a4a56; }
+        
+        .text-cyan-glow { color: #00c8e8; }
+        .text-cyan-teal { color: #00a8b8; }
+        .text-primary { color: #e0e0e8; }
+        .text-secondary { color: #9090a0; }
+        .text-muted { color: #606070; }
+        
+        .border-steel-dark { border-color: #2a2a32; }
+        .border-steel-mid { border-color: #3a3a44; }
+        .border-cyan-glow { border-color: #00c8e8; }
+        
+        .hover\:bg-steel-mid:hover { background-color: #3a3a44; }
+        .hover\:bg-steel-light:hover { background-color: #4a4a56; }
+        .hover\:glow-medium:hover { box-shadow: 0 0 20px rgba(0, 200, 232, 0.25); }
+        
+        .active\:bg-steel-light:active { background-color: #4a4a56; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-space': '#0a0a0f',
+                        'charcoal': '#141418',
+                        'gunmetal': '#1e1e24',
+                        'steel-dark': '#2a2a32',
+                        'steel-mid': '#3a3a44',
+                        'steel-light': '#4a4a56',
+                        'cyan-glow': '#00c8e8',
+                        'cyan-teal': '#00a8b8',
+                        'text-primary': '#e0e0e8',
+                        'text-secondary': '#9090a0',
+                        'text-muted': '#606070',
+                        'success': '#00e88c',
+                        'warning': '#e8a800',
+                        'error': '#e84040'
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'inter': ['Inter', 'system-ui', 'sans-serif'],
+                        'jetbrains': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-deep-space text-text-primary">
+
+<header id="header" class="bg-gunmetal border-b border-steel-dark sticky top-0 z-50">
+    <div class="px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <button id="menuToggle" class="w-10 h-10 flex items-center justify-center rounded-lg bg-charcoal hover:bg-steel-mid active:bg-steel-light transition-all">
+                <i class="fa-solid fa-bars text-cyan-glow text-lg"></i>
+            </button>
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center glow-medium">
+                    <i class="fa-solid fa-wand-magic-sparkles text-deep-space text-sm"></i>
+                </div>
+                <h1 class="font-orbitron text-base font-bold metallic-gradient">Angelina</h1>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-charcoal hover:bg-steel-mid">
+                <i class="fa-regular fa-bell text-text-secondary"></i>
+            </button>
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="User" class="w-9 h-9 rounded-full border-2 border-cyan-glow glow-soft">
+        </div>
+    </div>
+</header>
+
+<div id="sidebar" class="fixed inset-y-0 left-0 w-72 bg-gunmetal border-r border-steel-dark transform -translate-x-full transition-transform duration-300 z-40 overflow-y-auto">
+    <div class="p-4">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="font-orbitron text-lg font-semibold text-cyan-glow">Navigation</h2>
+            <button id="sidebarClose" class="w-8 h-8 flex items-center justify-center rounded-lg bg-charcoal hover:bg-steel-mid">
+                <i class="fa-solid fa-xmark text-text-secondary"></i>
+            </button>
+        </div>
+        
+        <nav class="space-y-1">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-steel-mid glow-soft border border-cyan-glow">
+                <i class="fa-solid fa-house text-cyan-glow"></i>
+                <span class="text-sm font-medium text-cyan-glow">Home</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-steel-mid transition-all">
+                <i class="fa-solid fa-palette text-text-secondary"></i>
+                <span class="text-sm font-medium text-text-secondary">Colors</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-steel-mid transition-all">
+                <i class="fa-solid fa-font text-text-secondary"></i>
+                <span class="text-sm font-medium text-text-secondary">Typography</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-steel-mid transition-all">
+                <i class="fa-solid fa-ruler-combined text-text-secondary"></i>
+                <span class="text-sm font-medium text-text-secondary">Spacing</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-steel-mid transition-all">
+                <i class="fa-solid fa-cube text-text-secondary"></i>
+                <span class="text-sm font-medium text-text-secondary">Components</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-steel-mid transition-all">
+                <i class="fa-solid fa-grid-2 text-text-secondary"></i>
+                <span class="text-sm font-medium text-text-secondary">Layout</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-steel-mid transition-all">
+                <i class="fa-solid fa-sparkles text-text-secondary"></i>
+                <span class="text-sm font-medium text-text-secondary">Effects</span>
+            </a>
+        </nav>
+        
+        <div class="mt-8 p-4 bg-charcoal rounded-xl border border-steel-dark">
+            <div class="flex items-center gap-2 mb-3">
+                <i class="fa-solid fa-lightbulb text-warning text-lg"></i>
+                <h3 class="font-orbitron text-sm font-semibold text-text-primary">Quick Tip</h3>
+            </div>
+            <p class="text-xs text-text-secondary leading-relaxed">Use the cyan glow accent sparingly to maintain premium feel and visual hierarchy.</p>
+        </div>
+    </div>
+</div>
+
+<div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden"></div>
+
+<main class="pb-20">
+
+<section id="hero" class="px-4 pt-8 pb-12">
+    <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-gunmetal rounded-full border border-steel-dark mb-4 glow-soft">
+            <div class="w-2 h-2 rounded-full bg-success animate-pulse"></div>
+            <span class="text-xs font-medium text-text-secondary">Version 2.0 Live</span>
+        </div>
+        <h1 class="font-orbitron text-3xl font-bold metallic-gradient mb-3 leading-tight">Angelina Design System</h1>
+        <p class="text-sm text-text-secondary leading-relaxed max-w-sm mx-auto">A futuristic design language built for premium AI interfaces with gunmetal aesthetics and cyan glow accents</p>
+    </div>
+    
+    <div class="flex flex-col gap-3 max-w-xs mx-auto">
+        <button class="w-full py-3 px-6 bg-cyan-glow text-deep-space rounded-lg font-semibold text-sm glow-large hover:bg-cyan-teal active:scale-95 transition-all">
+            Explore Components
+        </button>
+        <button class="w-full py-3 px-6 bg-gunmetal text-cyan-glow rounded-lg font-semibold text-sm border border-steel-dark hover:bg-steel-mid hover:glow-medium transition-all">
+            View Documentation
+        </button>
+    </div>
+    
+    <div class="grid grid-cols-3 gap-3 mt-8">
+        <div class="bg-gunmetal rounded-xl p-4 card-shadow border border-steel-dark text-center">
+            <div class="text-2xl font-orbitron font-bold text-cyan-glow mb-1">120+</div>
+            <div class="text-xs text-text-muted">Components</div>
+        </div>
+        <div class="bg-gunmetal rounded-xl p-4 card-shadow border border-steel-dark text-center">
+            <div class="text-2xl font-orbitron font-bold text-cyan-glow mb-1">8</div>
+            <div class="text-xs text-text-muted">Platforms</div>
+        </div>
+        <div class="bg-gunmetal rounded-xl p-4 card-shadow border border-steel-dark text-center">
+            <div class="text-2xl font-orbitron font-bold text-cyan-glow mb-1">99.9%</div>
+            <div class="text-xs text-text-muted">Uptime</div>
+        </div>
+    </div>
+</section>
+
+<section id="color-palette" class="px-4 pb-12">
+    <div class="mb-6">
+        <h2 class="font-orbitron text-xl font-semibold metallic-gradient mb-2">Color Palette</h2>
+        <p class="text-xs text-text-secondary">Gunmetal dark with cyan glow accents</p>
+    </div>
+    
+    <div class="space-y-4">
+        <div>
+            <h3 class="text-sm font-semibold text-text-primary mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-cyan-glow text-xs"></i>
+                Background Colors
+            </h3>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-gunmetal rounded-lg p-4 card-shadow border border-steel-dark">
+                    <div class="w-full h-12 bg-deep-space rounded-md mb-3 border border-steel-dark"></div>
+                    <div class="font-jetbrains text-xs text-cyan-glow mb-1">#0a0a0f</div>
+                    <div class="text-xs text-text-muted">Deep Space</div>
+                </div>
+                <div class="bg-gunmetal rounded-lg p-4 card-shadow border border-steel-dark">
+                    <div class="w-full h-12 bg-charcoal rounded-md mb-3 border border-steel-dark"></div>
+                    <div class="font-jetbrains text-xs text-cyan-glow mb-1">#141418</div>
+                    <div class="text-xs text-text-muted">Charcoal</div>
+                </div>
+                <div class="bg-gunmetal rounded-lg p-4 card-shadow border border-steel-dark">
+                    <div class="w-full h-12 bg-gunmetal rounded-md mb-3 border border-steel-dark"></div>
+                    <div class="font-jetbrains text-xs text-cyan-glow mb-1">#1e1e24</div>
+                    <div class="text-xs text-text-muted">Gunmetal</div>
+                </div>
+                <div class="bg-gunmetal rounded-lg p-4 card-shadow border border-steel-dark">
+                    <div class="w-full h-12 bg-steel-dark rounded-md mb-3 border border-steel-mid"></div>
+                    <div class="font-jetbrains text-xs text-cyan-glow mb-1">#2a2a32</div>
+                    <div class="text-xs text-text-muted">Steel Dark</div>
+                </div>
+                <div class="bg-gunmetal rounded-lg p-4 card-shadow border border-steel-dark">
+                    <div class="w-full h-12 bg-steel-mid rounded-md mb-3 border border-steel-mid"></div>
+                    <div class="font-jetbrains text-xs text-cyan-glow mb-1">#3a3a44</div>
+                    <div class="text-xs text-text-muted">Steel Mid</div>
+                </div>
+                <div class="bg-gunmetal rounded-lg p-4 card-shadow border border-steel-dark">
+                    <div class="w-full h-12 bg-steel-light rounded-md mb-3 border border-steel-mid"></div>
+                    <div class="font-jetbrains text-xs text-cyan-glow mb-1">#4a4a56</div>
+                    <div class="text-xs text-text-muted">Steel Light</div>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h3 class="text-sm font-semibold text-text-primary mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-sparkles text-cyan-glow text-xs"></i>
+                Accent Colors
+            </h3>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-gunmetal rounded-lg p-4 card-shadow border border-cyan-glow glow-soft">
+                    <div class="w-full h-12 bg-cyan-glow rounded-md mb-3 glow-medium"></div>
+                    <div class="font-jetbrains text-xs text-cyan-glow mb-1">#00c8e8</div>
+                    <div class="text-xs text-text-muted">Cyan Glow</div>
+                </div>
+                <div class="bg-gunmetal rounded-lg p-4 card-shadow border border-steel-dark">
+                    <div class="w-full h-12 bg-cyan-teal rounded-md mb-3"></div>
+                    <div class="font-jetbrains text-xs text-cyan-glow mb-1">#00a8b8</div>
+                    <div class="text-xs text-text-muted">Cyan Teal</div>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h3 class="text-sm font-semibold text-text-primary mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-circle-exclamation text-cyan-glow text-xs"></i>
+                Semantic Colors
+            </h3>
+            <div class="grid grid-cols-3 gap-3">
+                <div class="bg-gunmetal rounded-lg p-4 card-shadow border border-steel-dark">
+                    <div class="w-full h-10 bg-success rounded-md mb-2"></div>
+                    <div class="font-jetbrains text-xs text-success mb-1">#00e88c</div>
+                    <div class="text-xs text-text-muted">Success</div>
+                </div>
+                <div class="bg-gunmetal rounded-lg p-4 card-shadow border border-steel-dark">
+                    <div class="w-full h-10 bg-warning rounded-md mb-2"></div>
+                    <div class="font-jetbrains text-xs text-warning mb-1">#e8a800</div>
+                    <div class="text-xs text-text-muted">Warning</div>
+                </div>
+                <div class="bg-gunmetal rounded-lg p-4 card-shadow border border-steel-dark">
+                    <div class="w-full h-10 bg-error rounded-md mb-2"></div>
+                    <div class="font-jetbrains text-xs text-error mb-1">#e84040</div>
+                    <div class="text-xs text-text-muted">Error</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="typography" class="px-4 pb-12">
+    <div class="mb-6">
+        <h2 class="font-orbitron text-xl font-semibold metallic-gradient mb-2">Typography System</h2>
+        <p class="text-xs text-text-secondary">Orbitron for headings, Inter for body</p>
+    </div>
+    
+    <div class="space-y-4">
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-semibold text-text-primary">Font Families</h3>
+                <i class="fa-solid fa-font text-cyan-glow"></i>
+            </div>
+            <div class="space-y-3">
+                <div class="p-3 bg-charcoal rounded-lg border border-steel-dark">
+                    <div class="font-orbitron text-lg font-bold text-cyan-glow mb-1">Orbitron</div>
+                    <div class="text-xs text-text-muted">Headings & Titles</div>
+                </div>
+                <div class="p-3 bg-charcoal rounded-lg border border-steel-dark">
+                    <div class="font-inter text-base text-text-primary mb-1">Inter</div>
+                    <div class="text-xs text-text-muted">Body Text & UI</div>
+                </div>
+                <div class="p-3 bg-charcoal rounded-lg border border-steel-dark">
+                    <div class="font-jetbrains text-sm text-cyan-glow mb-1">JetBrains Mono</div>
+                    <div class="text-xs text-text-muted">Code & Data</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Type Scale (Mobile)</h3>
+            <div class="space-y-4">
+                <div class="border-b border-steel-dark pb-3">
+                    <div class="font-orbitron text-2xl font-bold metallic-gradient mb-2">Page Title</div>
+                    <div class="flex items-center gap-4 text-xs text-text-muted">
+                        <span class="font-jetbrains">28px</span>
+                        <span>•</span>
+                        <span>Bold</span>
+                    </div>
+                </div>
+                <div class="border-b border-steel-dark pb-3">
+                    <div class="font-orbitron text-xl font-semibold text-text-primary mb-2">Section Header</div>
+                    <div class="flex items-center gap-4 text-xs text-text-muted">
+                        <span class="font-jetbrains">22px</span>
+                        <span>•</span>
+                        <span>Semi-Bold</span>
+                    </div>
+                </div>
+                <div class="border-b border-steel-dark pb-3">
+                    <div class="font-orbitron text-base font-semibold text-text-primary mb-2">Card Title</div>
+                    <div class="flex items-center gap-4 text-xs text-text-muted">
+                        <span class="font-jetbrains">16px</span>
+                        <span>•</span>
+                        <span>Semi-Bold</span>
+                    </div>
+                </div>
+                <div class="border-b border-steel-dark pb-3">
+                    <div class="text-sm text-text-secondary mb-2">Body Text - Regular weight for comfortable reading and extended content sections</div>
+                    <div class="flex items-center gap-4 text-xs text-text-muted">
+                        <span class="font-jetbrains">14px</span>
+                        <span>•</span>
+                        <span>Regular</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="text-xs text-text-muted mb-2">Caption & Meta - For labels and timestamps</div>
+                    <div class="flex items-center gap-4 text-xs text-text-muted">
+                        <span class="font-jetbrains">10px</span>
+                        <span>•</span>
+                        <span>Regular</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="spacing-system" class="px-4 pb-12">
+    <div class="mb-6">
+        <h2 class="font-orbitron text-xl font-semibold metallic-gradient mb-2">Spacing System</h2>
+        <p class="text-xs text-text-secondary">Consistent spacing tokens for layouts</p>
+    </div>
+    
+    <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+        <div class="space-y-4">
+            <div class="flex items-center justify-between p-3 bg-charcoal rounded-lg border border-steel-dark">
+                <div>
+                    <div class="text-sm font-semibold text-text-primary mb-1">xs</div>
+                    <div class="text-xs text-text-muted">Tight gaps, icon padding</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-1 h-8 bg-cyan-glow rounded"></div>
+                    <span class="font-jetbrains text-xs text-cyan-glow">4px</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center justify-between p-3 bg-charcoal rounded-lg border border-steel-dark">
+                <div>
+                    <div class="text-sm font-semibold text-text-primary mb-1">sm</div>
+                    <div class="text-xs text-text-muted">Between related elements</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-8 bg-cyan-glow rounded"></div>
+                    <span class="font-jetbrains text-xs text-cyan-glow">8px</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center justify-between p-3 bg-charcoal rounded-lg border border-steel-dark">
+                <div>
+                    <div class="text-sm font-semibold text-text-primary mb-1">md</div>
+                    <div class="text-xs text-text-muted">Standard component padding</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-4 h-8 bg-cyan-glow rounded"></div>
+                    <span class="font-jetbrains text-xs text-cyan-glow">16px</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center justify-between p-3 bg-charcoal rounded-lg border border-steel-dark">
+                <div>
+                    <div class="text-sm font-semibold text-text-primary mb-1">lg</div>
+                    <div class="text-xs text-text-muted">Card padding, section gaps</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-8 bg-cyan-glow rounded"></div>
+                    <span class="font-jetbrains text-xs text-cyan-glow">24px</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center justify-between p-3 bg-charcoal rounded-lg border border-steel-dark">
+                <div>
+                    <div class="text-sm font-semibold text-text-primary mb-1">xl</div>
+                    <div class="text-xs text-text-muted">Large section padding</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-cyan-glow rounded"></div>
+                    <span class="font-jetbrains text-xs text-cyan-glow">32px</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center justify-between p-3 bg-charcoal rounded-lg border border-steel-dark">
+                <div>
+                    <div class="text-sm font-semibold text-text-primary mb-1">2xl</div>
+                    <div class="text-xs text-text-muted">Page margins</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-12 h-8 bg-cyan-glow rounded"></div>
+                    <span class="font-jetbrains text-xs text-cyan-glow">48px</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center justify-between p-3 bg-charcoal rounded-lg border border-steel-dark">
+                <div>
+                    <div class="text-sm font-semibold text-text-primary mb-1">3xl</div>
+                    <div class="text-xs text-text-muted">Major section separators</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-16 h-8 bg-cyan-glow rounded"></div>
+                    <span class="font-jetbrains text-xs text-cyan-glow">64px</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="border-radius" class="px-4 pb-12">
+    <div class="mb-6">
+        <h2 class="font-orbitron text-xl font-semibold metallic-gradient mb-2">Border Radius</h2>
+        <p class="text-xs text-text-secondary">Rounded corners for modern feel</p>
+    </div>
+    
+    <div class="grid grid-cols-2 gap-3">
+        <div class="bg-gunmetal rounded-xl p-4 card-shadow border border-steel-dark">
+            <div class="w-full h-16 bg-cyan-glow rounded mb-3"></div>
+            <div class="font-jetbrains text-xs text-cyan-glow mb-1">4px</div>
+            <div class="text-xs text-text-muted">sm - Tags, Pills</div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-4 card-shadow border border-steel-dark">
+            <div class="w-full h-16 bg-cyan-glow rounded-lg mb-3"></div>
+            <div class="font-jetbrains text-xs text-cyan-glow mb-1">8px</div>
+            <div class="text-xs text-text-muted">md - Buttons</div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-4 card-shadow border border-steel-dark">
+            <div class="w-full h-16 bg-cyan-glow rounded-xl mb-3"></div>
+            <div class="font-jetbrains text-xs text-cyan-glow mb-1">12px</div>
+            <div class="text-xs text-text-muted">lg - Cards</div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-4 card-shadow border border-steel-dark">
+            <div class="w-full h-16 bg-cyan-glow rounded-2xl mb-3"></div>
+            <div class="font-jetbrains text-xs text-cyan-glow mb-1">16px</div>
+            <div class="text-xs text-text-muted">xl - Modals</div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-4 card-shadow border border-steel-dark col-span-2">
+            <div class="w-24 h-16 bg-cyan-glow rounded-full mx-auto mb-3"></div>
+            <div class="font-jetbrains text-xs text-cyan-glow mb-1 text-center">9999px</div>
+            <div class="text-xs text-text-muted text-center">full - Avatars, FAB</div>
+        </div>
+    </div>
+</section>
+
+<section id="shadow-effects" class="px-4 pb-12">
+    <div class="mb-6">
+        <h2 class="font-orbitron text-xl font-semibold metallic-gradient mb-2">Shadow & Glow Effects</h2>
+        <p class="text-xs text-text-secondary">Depth and emphasis through shadows</p>
+    </div>
+    
+    <div class="space-y-4">
+        <div class="bg-gunmetal rounded-xl p-5 border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-cyan-glow text-xs"></i>
+                Card Shadows
+            </h3>
+            <div class="space-y-3">
+                <div class="p-4 bg-charcoal rounded-lg card-shadow">
+                    <div class="text-xs font-semibold text-text-primary mb-1">Default</div>
+                    <div class="text-xs text-text-muted">0 4px 20px rgba(0,0,0,0.3)</div>
+                </div>
+                <div class="p-4 bg-charcoal rounded-lg card-shadow-hover">
+                    <div class="text-xs font-semibold text-text-primary mb-1">Hover</div>
+                    <div class="text-xs text-text-muted">0 8px 30px rgba(0,0,0,0.4)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-sparkles text-cyan-glow text-xs"></i>
+                Glow Effects
+            </h3>
+            <div class="space-y-3">
+                <div class="p-4 bg-charcoal rounded-lg glow-soft border border-cyan-glow">
+                    <div class="text-xs font-semibold text-cyan-glow mb-1">Soft Glow</div>
+                    <div class="text-xs text-text-muted">0 0 15px rgba(0,200,232,0.12)</div>
+                </div>
+                <div class="p-4 bg-charcoal rounded-lg glow-medium border border-cyan-glow">
+                    <div class="text-xs font-semibold text-cyan-glow mb-1">Medium Glow</div>
+                    <div class="text-xs text-text-muted">0 0 20px rgba(0,200,232,0.25)</div>
+                </div>
+                <div class="p-4 bg-charcoal rounded-lg glow-large border border-cyan-glow">
+                    <div class="text-xs font-semibold text-cyan-glow mb-1">Large Glow</div>
+                    <div class="text-xs text-text-muted">0 0 30px rgba(0,200,232,0.4)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="components-showcase" class="px-4 pb-12">
+    <div class="mb-6">
+        <h2 class="font-orbitron text-xl font-semibold metallic-gradient mb-2">Component Examples</h2>
+        <p class="text-xs text-text-secondary">Ready-to-use UI components</p>
+    </div>
+    
+    <div class="space-y-4">
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Buttons</h3>
+            <div class="space-y-3">
+                <button class="w-full py-3 px-6 bg-cyan-glow text-deep-space rounded-lg font-semibold text-sm glow-medium hover:bg-cyan-teal active:scale-95 transition-all">
+                    Primary Button
+                </button>
+                <button class="w-full py-3 px-6 bg-gunmetal text-cyan-glow rounded-lg font-semibold text-sm border border-cyan-glow hover:bg-steel-mid hover:glow-soft transition-all">
+                    Secondary Button
+                </button>
+                <button class="w-full py-3 px-6 bg-charcoal text-text-secondary rounded-lg font-semibold text-sm border border-steel-dark hover:bg-steel-mid transition-all">
+                    Tertiary Button
+                </button>
+                <button class="w-full py-3 px-6 bg-error text-white rounded-lg font-semibold text-sm hover:bg-red-700 active:scale-95 transition-all">
+                    Destructive Button
+                </button>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Input Fields</h3>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs text-text-muted mb-2">Email Address</label>
+                    <input type="email" placeholder="you@example.com" class="w-full px-4 py-3 bg-charcoal text-text-primary rounded-lg border border-steel-dark focus:border-cyan-glow focus:glow-soft outline-none transition-all text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs text-text-muted mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" placeholder="••••••••" class="w-full px-4 py-3 bg-charcoal text-text-primary rounded-lg border border-steel-dark focus:border-cyan-glow focus:glow-soft outline-none transition-all text-sm">
+                        <button class="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-cyan-glow">
+                            <i class="fa-regular fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-text-muted mb-2">Message</label>
+                    <textarea rows="3" placeholder="Type your message..." class="w-full px-4 py-3 bg-charcoal text-text-primary rounded-lg border border-steel-dark focus:border-cyan-glow focus:glow-soft outline-none transition-all text-sm resize-none"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Cards</h3>
+            <div class="space-y-3">
+                <div class="bg-charcoal rounded-lg p-4 border border-steel-dark hover:border-cyan-glow hover:glow-soft transition-all">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center flex-shrink-0 glow-soft">
+                            <i class="fa-solid fa-bolt text-deep-space"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-orbitron text-sm font-semibold text-text-primary mb-1">Quick Actions</h4>
+                            <p class="text-xs text-text-secondary leading-relaxed">Access frequently used features and commands instantly</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-charcoal rounded-lg p-4 border border-cyan-glow glow-soft">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-success flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-check text-deep-space"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-orbitron text-sm font-semibold text-text-primary mb-1">Task Completed</h4>
+                            <p class="text-xs text-text-secondary leading-relaxed">Your design system setup is complete and ready to use</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Badges & Pills</h3>
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-cyan-glow text-deep-space rounded-full text-xs font-semibold glow-soft">Active</span>
+                <span class="px-3 py-1 bg-success text-deep-space rounded-full text-xs font-semibold">Connected</span>
+                <span class="px-3 py-1 bg-warning text-deep-space rounded-full text-xs font-semibold">Pending</span>
+                <span class="px-3 py-1 bg-error text-white rounded-full text-xs font-semibold">Failed</span>
+                <span class="px-3 py-1 bg-charcoal text-text-secondary rounded-full text-xs font-semibold border border-steel-dark">Inactive</span>
+                <span class="px-3 py-1 bg-steel-mid text-text-primary rounded-full text-xs font-semibold">Draft</span>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Toggle Switches</h3>
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-sm text-text-primary font-medium mb-1">Dark Mode</div>
+                        <div class="text-xs text-text-muted">Enable dark theme</div>
+                    </div>
+                    <button class="w-12 h-6 bg-cyan-glow rounded-full relative glow-soft">
+                        <div class="w-5 h-5 bg-deep-space rounded-full absolute right-0.5 top-0.5 transition-all"></div>
+                    </button>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-sm text-text-primary font-medium mb-1">Notifications</div>
+                        <div class="text-xs text-text-muted">Receive push alerts</div>
+                    </div>
+                    <button class="w-12 h-6 bg-steel-dark rounded-full relative">
+                        <div class="w-5 h-5 bg-text-muted rounded-full absolute left-0.5 top-0.5 transition-all"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="status-indicators" class="px-4 pb-12">
+    <div class="mb-6">
+        <h2 class="font-orbitron text-xl font-semibold metallic-gradient mb-2">Status Indicators</h2>
+        <p class="text-xs text-text-secondary">Visual feedback for system states</p>
+    </div>
+    
+    <div class="space-y-4">
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Progress Bars</h3>
+            <div class="space-y-4">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-text-secondary">Uploading Files</span>
+                        <span class="text-xs font-semibold text-cyan-glow">75%</span>
+                    </div>
+                    <div class="w-full h-2 bg-charcoal rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-cyan-teal to-cyan-glow rounded-full glow-medium" style="width: 75%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-text-secondary">Processing</span>
+                        <span class="text-xs font-semibold text-success">100%</span>
+                    </div>
+                    <div class="w-full h-2 bg-charcoal rounded-full overflow-hidden">
+                        <div class="h-full bg-success rounded-full" style="width: 100%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-text-secondary">Storage Used</span>
+                        <span class="text-xs font-semibold text-warning">92%</span>
+                    </div>
+                    <div class="w-full h-2 bg-charcoal rounded-full overflow-hidden">
+                        <div class="h-full bg-warning rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Loading States</h3>
+            <div class="space-y-4">
+                <div class="flex items-center gap-3 p-3 bg-charcoal rounded-lg border border-steel-dark">
+                    <div class="w-4 h-4 border-2 border-cyan-glow border-t-transparent rounded-full animate-spin"></div>
+                    <span class="text-sm text-text-secondary">Loading content...</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-charcoal rounded-lg border border-steel-dark">
+                    <div class="flex gap-1">
+                        <div class="w-2 h-2 bg-cyan-glow rounded-full animate-pulse"></div>
+                        <div class="w-2 h-2 bg-cyan-glow rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+                        <div class="w-2 h-2 bg-cyan-glow rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+                    </div>
+                    <span class="text-sm text-text-secondary">Processing request...</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Alerts & Notifications</h3>
+            <div class="space-y-3">
+                <div class="p-4 bg-charcoal rounded-lg border-l-4 border-success">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-success text-lg"></i>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-semibold text-text-primary mb-1">Success</h4>
+                            <p class="text-xs text-text-secondary">Your changes have been saved successfully</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 bg-charcoal rounded-lg border-l-4 border-warning">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-triangle-exclamation text-warning text-lg"></i>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-semibold text-text-primary mb-1">Warning</h4>
+                            <p class="text-xs text-text-secondary">Storage is running low. Consider upgrading your plan</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 bg-charcoal rounded-lg border-l-4 border-error">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-xmark text-error text-lg"></i>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-semibold text-text-primary mb-1">Error</h4>
+                            <p class="text-xs text-text-secondary">Failed to connect. Please check your internet connection</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 bg-charcoal rounded-lg border-l-4 border-cyan-glow glow-soft">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-cyan-glow text-lg"></i>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-semibold text-text-primary mb-1">Information</h4>
+                            <p class="text-xs text-text-secondary">New features are available. Update to version 2.1</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="data-display" class="px-4 pb-12">
+    <div class="mb-6">
+        <h2 class="font-orbitron text-xl font-semibold metallic-gradient mb-2">Data Display</h2>
+        <p class="text-xs text-text-secondary">Tables and structured information</p>
+    </div>
+    
+    <div class="space-y-4">
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Stats Grid</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-charcoal rounded-lg p-4 border border-steel-dark">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-users text-cyan-glow"></i>
+                        <span class="text-xs text-text-muted">Users</span>
+                    </div>
+                    <div class="font-orbitron text-xl font-bold text-text-primary">12,458</div>
+                    <div class="flex items-center gap-1 mt-2">
+                        <i class="fa-solid fa-arrow-up text-success text-xs"></i>
+                        <span class="text-xs text-success">+12.5%</span>
+                    </div>
+                </div>
+                
+                <div class="bg-charcoal rounded-lg p-4 border border-steel-dark">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-chart-line text-cyan-glow"></i>
+                        <span class="text-xs text-text-muted">Revenue</span>
+                    </div>
+                    <div class="font-orbitron text-xl font-bold text-text-primary">$48.2K</div>
+                    <div class="flex items-center gap-1 mt-2">
+                        <i class="fa-solid fa-arrow-up text-success text-xs"></i>
+                        <span class="text-xs text-success">+8.3%</span>
+                    </div>
+                </div>
+                
+                <div class="bg-charcoal rounded-lg p-4 border border-steel-dark">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-clock text-cyan-glow"></i>
+                        <span class="text-xs text-text-muted">Uptime</span>
+                    </div>
+                    <div class="font-orbitron text-xl font-bold text-text-primary">99.98%</div>
+                    <div class="flex items-center gap-1 mt-2">
+                        <i class="fa-solid fa-minus text-text-muted text-xs"></i>
+                        <span class="text-xs text-text-muted">No change</span>
+                    </div>
+                </div>
+                
+                <div class="bg-charcoal rounded-lg p-4 border border-steel-dark">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-bolt text-cyan-glow"></i>
+                        <span class="text-xs text-text-muted">Speed</span>
+                    </div>
+                    <div class="font-orbitron text-xl font-bold text-text-primary">1.2s</div>
+                    <div class="flex items-center gap-1 mt-2">
+                        <i class="fa-solid fa-arrow-down text-success text-xs"></i>
+                        <span class="text-xs text-success">-15%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Activity List</h3>
+            <div class="space-y-3">
+                <div class="flex items-start gap-3 p-3 bg-charcoal rounded-lg border border-steel-dark">
+                    <div class="w-2 h-2 rounded-full bg-success mt-2 flex-shrink-0"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm text-text-primary font-medium mb-1">System Updated</div>
+                        <div class="text-xs text-text-muted">Design system upgraded to v2.0</div>
+                        <div class="text-xs text-text-muted mt-1">2 minutes ago</div>
+                    </div>
+                </div>
+                
+                <div class="flex items-start gap-3 p-3 bg-charcoal rounded-lg border border-steel-dark">
+                    <div class="w-2 h-2 rounded-full bg-cyan-glow mt-2 flex-shrink-0 glow-soft"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm text-text-primary font-medium mb-1">New User Registered</div>
+                        <div class="text-xs text-text-muted">Sarah Chen joined the platform</div>
+                        <div class="text-xs text-text-muted mt-1">15 minutes ago</div>
+                    </div>
+                </div>
+                
+                <div class="flex items-start gap-3 p-3 bg-charcoal rounded-lg border border-steel-dark">
+                    <div class="w-2 h-2 rounded-full bg-warning mt-2 flex-shrink-0"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm text-text-primary font-medium mb-1">API Rate Limit Warning</div>
+                        <div class="text-xs text-text-muted">Approaching 80% of daily quota</div>
+                        <div class="text-xs text-text-muted mt-1">1 hour ago</div>
+                    </div>
+                </div>
+                
+                <div class="flex items-start gap-3 p-3 bg-charcoal rounded-lg border border-steel-dark">
+                    <div class="w-2 h-2 rounded-full bg-success mt-2 flex-shrink-0"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm text-text-primary font-medium mb-1">Backup Completed</div>
+                        <div class="text-xs text-text-muted">All data backed up successfully</div>
+                        <div class="text-xs text-text-muted mt-1">3 hours ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark overflow-hidden">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Recent Transactions</h3>
+            <div class="space-y-3">
+                <div class="flex items-center justify-between py-2 border-b border-steel-dark">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-success flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-arrow-down text-deep-space text-xs"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm text-text-primary font-medium">Payment Received</div>
+                            <div class="text-xs text-text-muted">From Acme Corp</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-semibold text-success">+$2,450</div>
+                        <div class="text-xs text-text-muted">Today</div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between py-2 border-b border-steel-dark">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-error flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-arrow-up text-white text-xs"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm text-text-primary font-medium">Subscription Fee</div>
+                            <div class="text-xs text-text-muted">Monthly Plan</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-semibold text-error">-$99</div>
+                        <div class="text-xs text-text-muted">Yesterday</div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between py-2 border-b border-steel-dark">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-success flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-arrow-down text-deep-space text-xs"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm text-text-primary font-medium">Refund Processed</div>
+                            <div class="text-xs text-text-muted">Order #1234</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-semibold text-success">+$150</div>
+                        <div class="text-xs text-text-muted">2 days ago</div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between py-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-error flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-arrow-up text-white text-xs"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm text-text-primary font-medium">API Credits</div>
+                            <div class="text-xs text-text-muted">1M requests</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-semibold text-error">-$500</div>
+                        <div class="text-xs text-text-muted">3 days ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="navigation-patterns" class="px-4 pb-12">
+    <div class="mb-6">
+        <h2 class="font-orbitron text-xl font-semibold metallic-gradient mb-2">Navigation Patterns</h2>
+        <p class="text-xs text-text-secondary">Mobile-optimized navigation elements</p>
+    </div>
+    
+    <div class="space-y-4">
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Tab Navigation</h3>
+            <div class="flex gap-1 p-1 bg-charcoal rounded-lg">
+                <button class="flex-1 py-2 px-3 bg-cyan-glow text-deep-space rounded-md font-semibold text-xs glow-soft">
+                    Overview
+                </button>
+                <button class="flex-1 py-2 px-3 text-text-secondary rounded-md font-semibold text-xs hover:bg-steel-mid transition-all">
+                    Analytics
+                </button>
+                <button class="flex-1 py-2 px-3 text-text-secondary rounded-md font-semibold text-xs hover:bg-steel-mid transition-all">
+                    Settings
+                </button>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Segmented Control</h3>
+            <div class="grid grid-cols-2 gap-2 p-1 bg-charcoal rounded-lg">
+                <button class="py-2 px-4 bg-steel-mid text-text-primary rounded-md font-semibold text-xs border border-cyan-glow glow-soft">
+                    Light
+                </button>
+                <button class="py-2 px-4 text-text-secondary rounded-md font-semibold text-xs hover:bg-steel-mid transition-all">
+                    Dark
+                </button>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Breadcrumbs</h3>
+            <div class="flex items-center gap-2 text-xs">
+                <a href="#" class="text-cyan-glow hover:underline">Home</a>
+                <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+                <a href="#" class="text-cyan-glow hover:underline">Components</a>
+                <i class="fa-solid fa-chevron-right text-text-muted text-xs"></i>
+                <span class="text-text-secondary">Navigation</span>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <h3 class="text-sm font-semibold text-text-primary mb-4">Pagination</h3>
+            <div class="flex items-center justify-between">
+                <button class="px-4 py-2 bg-charcoal text-text-secondary rounded-lg border border-steel-dark hover:bg-steel-mid transition-all text-xs font-semibold">
+                    <i class="fa-solid fa-chevron-left mr-1"></i> Previous
+                </button>
+                <div class="flex items-center gap-1">
+                    <button class="w-8 h-8 bg-cyan-glow text-deep-space rounded-md font-semibold text-xs glow-soft">1</button>
+                    <button class="w-8 h-8 bg-charcoal text-text-secondary rounded-md font-semibold text-xs hover:bg-steel-mid">2</button>
+                    <button class="w-8 h-8 bg-charcoal text-text-secondary rounded-md font-semibold text-xs hover:bg-steel-mid">3</button>
+                </div>
+                <button class="px-4 py-2 bg-charcoal text-text-secondary rounded-lg border border-steel-dark hover:bg-steel-mid transition-all text-xs font-semibold">
+                    Next <i class="fa-solid fa-chevron-right ml-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="usage-guidelines" class="px-4 pb-12">
+    <div class="mb-6">
+        <h2 class="font-orbitron text-xl font-semibold metallic-gradient mb-2">Usage Guidelines</h2>
+        <p class="text-xs text-text-secondary">Best practices and recommendations</p>
+    </div>
+    
+    <div class="space-y-4">
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <div class="flex items-start gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-cyan-glow flex items-center justify-center flex-shrink-0 glow-medium">
+                    <i class="fa-solid fa-lightbulb text-deep-space"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-text-primary mb-1">Color Usage</h3>
+                    <p class="text-xs text-text-secondary leading-relaxed">Use cyan glow sparingly as an accent. Overuse diminishes its impact and premium feel. Reserve it for primary actions, active states, and key information.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 bg-charcoal rounded-lg border border-success">
+                    <div class="text-xs font-semibold text-success mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-check"></i> Do
+                    </div>
+                    <div class="text-xs text-text-secondary">Use for primary CTAs and active elements</div>
+                </div>
+                <div class="p-3 bg-charcoal rounded-lg border border-error">
+                    <div class="text-xs font-semibold text-error mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-xmark"></i> Don't
+                    </div>
+                    <div class="text-xs text-text-secondary">Apply to every interactive element</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <div class="flex items-start gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-warning flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-ruler-combined text-deep-space"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-text-primary mb-1">Spacing Consistency</h3>
+                    <p class="text-xs text-text-secondary leading-relaxed">Maintain consistent spacing using the defined token system. This creates visual rhythm and improves readability across all interfaces.</p>
+                </div>
+            </div>
+            <div class="p-4 bg-charcoal rounded-lg border border-steel-dark">
+                <div class="text-xs text-text-muted mb-3">Recommended Spacing Pattern</div>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-1 h-4 bg-cyan-glow rounded"></div>
+                        <span class="text-xs text-text-secondary">Component padding: 16px (md)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-6 h-4 bg-cyan-glow rounded"></div>
+                        <span class="text-xs text-text-secondary">Section gaps: 24px (lg)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-4 bg-cyan-glow rounded"></div>
+                        <span class="text-xs text-text-secondary">Page margins: 32px (xl)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <div class="flex items-start gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-success flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-mobile-screen text-deep-space"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-text-primary mb-1">Touch Targets</h3>
+                    <p class="text-xs text-text-secondary leading-relaxed">Ensure all interactive elements meet the minimum touch target size of 44x44px for comfortable mobile interaction and accessibility.</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-center p-6 bg-charcoal rounded-lg border border-steel-dark">
+                <button class="w-12 h-12 bg-cyan-glow rounded-lg flex items-center justify-center glow-medium">
+                    <i class="fa-solid fa-plus text-deep-space text-lg"></i>
+                </button>
+                <div class="ml-4 text-left">
+                    <div class="text-xs font-semibold text-success mb-1">✓ 48x48px</div>
+                    <div class="text-xs text-text-muted">Optimal touch target</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gunmetal rounded-xl p-5 card-shadow border border-steel-dark">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-cyan-teal flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-universal-access text-deep-space"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-text-primary mb-2">Accessibility</h3>
+                    <p class="text-xs text-text-secondary leading-relaxed mb-3">All color combinations meet WCAG AA standards for contrast. Text on cyan glow background uses deep space (#0a0a0f) for maximum readability.</p>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between p-2 bg-charcoal rounded border border-steel-dark">
+                            <span class="text-xs text-text-secondary">Cyan on Deep Space</span>
+                            <span class="text-xs font-semibold text-success">AAA</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-charcoal rounded border border-steel-dark">
+                            <span class="text-xs text-text-secondary">Text Primary on Gunmetal</span>
+                            <span class="text-xs font-semibold text-success">AA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="resources-download" class="px-4 pb-12">
+    <div class="mb-6">
+        <h2 class="font-orbitron text-xl font-semibold metallic-gradient mb-2">Resources & Downloads</h2>
+        <p class="text-xs text-text-secondary">Design assets and documentation</p>
+    </div>
+    
+    <div class="space-y-3">
+        <a href="#" class="flex items-center justify-between p-4 bg-gunmetal rounded-xl card-shadow border border-steel-dark hover:border-cyan-glow hover:glow-soft transition-all">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-cyan-glow flex items-center justify-center glow-soft">
+                    <i class="fa-brands fa-figma text-deep-space"></i>
+                </div>
+                <div>
+                    <div class="text-sm font-semibold text-text-primary">Figma Library</div>
+                    <div class="text-xs text-text-muted">Complete component set</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-arrow-right text-cyan-glow"></i>
+        </a>
+        
+        <a href="#" class="flex items-center justify-between p-4 bg-gunmetal rounded-xl card-shadow border border-steel-dark hover:border-cyan-glow hover:glow-soft transition-all">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-warning flex items-center justify-center">
+                    <i class="fa-solid fa-file-code text-deep-space"></i>
+                </div>
+                <div>
+                    <div class="text-sm font-semibold text-text-primary">Code Snippets</div>
+                    <div class="text-xs text-text-muted">HTML & CSS examples</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-arrow-right text-cyan-glow"></i>
+        </a>
+        
+        <a href="#" class="flex items-center justify-between p-4 bg-gunmetal rounded-xl card-shadow border border-steel-dark hover:border-cyan-glow hover:glow-soft transition-all">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-success flex items-center justify-center">
+                    <i class="fa-solid fa-book text-deep-space"></i>
+                </div>
+                <div>
+                    <div class="text-sm font-semibold text-text-primary">Documentation</div>
+                    <div class="text-xs text-text-muted">Full design guidelines</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-arrow-right text-cyan-glow"></i>
+        </a>
+        
+        <a href="#" class="flex items-center justify-between p-4 bg-gunmetal rounded-xl card-shadow border border-steel-dark hover:border-cyan-glow hover:glow-soft transition-all">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-steel-mid flex items-center justify-center">
+                    <i class="fa-solid fa-palette text-cyan-glow"></i>
+                </div>
+                <div>
+                    <div class="text-sm font-semibold text-text-primary">Color Swatches</div>
+                    <div class="text-xs text-text-muted">ASE, SKT, CLR formats</div>
+                </div>
+            </div>
+            <i class="fa-solid fa-arrow-right text-cyan-glow"></i>
+        </a>
+    </div>
+</section>
+
+<section id="cta-section" class="px-4 pb-12">
+    <div class="bg-gradient-to-br from-gunmetal to-steel-dark rounded-2xl p-8 card-shadow border border-cyan-glow glow-medium text-center">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center mx-auto mb-4 glow-large">
+            <i class="fa-solid fa-rocket text-deep-space text-2xl"></i>
+        </div>
+        <h2 class="font-orbitron text-xl font-bold metallic-gradient mb-3">Start Building Today</h2>
+        <p class="text-sm text-text-secondary mb-6 leading-relaxed max-w-xs mx-auto">Join thousands of designers and developers using Angelina to create premium AI interfaces</p>
+        <button class="w-full py-3 px-6 bg-cyan-glow text-deep-space rounded-lg font-semibold text-sm glow-large hover:bg-cyan-teal active:scale-95 transition-all mb-3">
+            Get Started Free
+        </button>
+        <button class="w-full py-3 px-6 bg-transparent text-cyan-glow rounded-lg font-semibold text-sm border border-cyan-glow hover:bg-steel-mid hover:glow-soft transition-all">
+            View Pricing
+        </button>
+    </div>
+</section>
+
+</main>
+
+<div class="fixed bottom-6 right-4 z-50">
+    <button class="w-14 h-14 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center glow-large hover:scale-110 active:scale-95 transition-all shadow-lg">
+        <i class="fa-solid fa-microphone text-deep-space text-xl"></i>
+    </button>
+</div>
+
+<footer id="footer" class="bg-gunmetal border-t border-steel-dark mt-12">
+    <div class="px-4 py-8">
+        <div class="flex items-center justify-center gap-2 mb-6">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-glow to-cyan-teal flex items-center justify-center glow-medium">
+                <i class="fa-solid fa-wand-magic-sparkles text-deep-space text-sm"></i>
+            </div>
+            <h2 class="font-orbitron text-lg font-bold metallic-gradient">Angelina</h2>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-6 mb-8">
+            <div>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Product</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-xs text-text-secondary hover:text-cyan-glow transition-colors">Features</a></li>
+                    <li><a href="#" class="text-xs text-text-secondary hover:text-cyan-glow transition-colors">Pricing</a></li>
+                    <li><a href="#" class="text-xs text-text-secondary hover:text-cyan-glow transition-colors">Changelog</a></li>
+                    <li><a href="#" class="text-xs text-text-secondary hover:text-cyan-glow transition-colors">Roadmap</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Resources</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-xs text-text-secondary hover:text-cyan-glow transition-colors">Documentation</a></li>
+                    <li><a href="#" class="text-xs text-text-secondary hover:text-cyan-glow transition-colors">Tutorials</a></li>
+                    <li><a href="#" class="text-xs text-text-secondary hover:text-cyan-glow transition-colors">Community</a></li>
+                    <li><a href="#" class="text-xs text-text-secondary hover:text-cyan-glow transition-colors">Support</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="flex justify-center gap-4 mb-6">
+            <a href="#" class="w-10 h-10 rounded-full bg-charcoal flex items-center justify-center hover:bg-steel-mid hover:glow-soft transition-all">
+                <i class="fa-brands fa-twitter text-text-secondary"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-charcoal flex items-center justify-center hover:bg-steel-mid hover:glow-soft transition-all">
+                <i class="fa-brands fa-github text-text-secondary"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-charcoal flex items-center justify-center hover:bg-steel-mid hover:glow-soft transition-all">
+                <i class="fa-brands fa-discord text-text-secondary"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-charcoal flex items-center justify-center hover:bg-steel-mid hover:glow-soft transition-all">
+                <i class="fa-brands fa-linkedin text-text-secondary"></i>
+            </a>
+        </div>
+        
+        <div class="text-center pt-6 border-t border-steel-dark">
+            <p class="text-xs text-text-muted">&copy; 2024 Angelina Design System. All rights reserved.</p>
+            <div class="flex justify-center gap-4 mt-3">
+                <a href="#" class="text-xs text-text-muted hover:text-cyan-glow transition-colors">Privacy</a>
+                <span class="text-xs text-text-muted">•</span>
+                <a href="#" class="text-xs text-text-muted hover:text-cyan-glow transition-colors">Terms</a>
+                <span class="text-xs text-text-muted">•</span>
+                <a href="#" class="text-xs text-text-muted hover:text-cyan-glow transition-colors">License</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const overlay = document.getElementById('overlay');
+    
+    function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+    
+    menuToggle.addEventListener('click', openSidebar);
+    sidebarClose.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+    
+    document.querySelectorAll('#sidebar a').forEach(link => {
+        link.addEventListener('click', closeSidebar);
+    });
+</script>
+
+</body>
+</html>

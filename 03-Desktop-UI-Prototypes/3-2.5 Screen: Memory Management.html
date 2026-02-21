@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e8;
+        }
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .jetbrains {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .gradient-text {
+            background: linear-gradient(180deg, #f0f0f5 0%, #c8c8d0 20%, #8a8a96 40%, #5a5a66 60%, #8a8a96 80%, #c8c8d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glow-soft {
+            box-shadow: 0 0 15px rgba(0, 200, 232, 0.12);
+        }
+        .glow-medium {
+            box-shadow: 0 0 20px rgba(0, 200, 232, 0.25);
+        }
+        .glow-strong {
+            box-shadow: 0 0 30px rgba(0, 200, 232, 0.4);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .card-shadow-hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+        .memory-card {
+            transition: all 0.3s ease;
+        }
+        .memory-card:hover {
+            border-color: rgba(0, 200, 232, 0.3);
+            box-shadow: 0 0 20px rgba(0, 200, 232, 0.15);
+        }
+        .memory-card:hover .more-menu {
+            opacity: 1;
+        }
+        .more-menu {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .filter-tab {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .filter-tab.active {
+            color: #e0e0e8;
+        }
+        .filter-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #00c8e8;
+        }
+        .filter-tab:not(.active) {
+            color: #606070;
+        }
+        .filter-tab:not(.active):hover {
+            color: #9090a0;
+        }
+        .tag-preference {
+            background: rgba(0, 200, 232, 0.15);
+            color: #00c8e8;
+            border: 1px solid rgba(0, 200, 232, 0.3);
+        }
+        .tag-business {
+            background: rgba(232, 168, 0, 0.15);
+            color: #e8a800;
+            border: 1px solid rgba(232, 168, 0, 0.3);
+        }
+        .tag-client {
+            background: rgba(0, 232, 140, 0.15);
+            color: #00e88c;
+            border: 1px solid rgba(0, 232, 140, 0.3);
+        }
+        .tag-personal {
+            background: rgba(200, 140, 232, 0.15);
+            color: #c88ce8;
+            border: 1px solid rgba(200, 140, 232, 0.3);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-space': '#0a0a0f',
+                        'charcoal': '#141418',
+                        'gunmetal': '#1e1e24',
+                        'steel-dark': '#2a2a32',
+                        'steel-mid': '#3a3a44',
+                        'steel-light': '#4a4a56',
+                        'cyan-glow': '#00c8e8',
+                        'cyan-teal': '#00a8b8',
+                        'text-primary': '#e0e0e8',
+                        'text-secondary': '#9090a0',
+                        'text-muted': '#606070',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-deep-space text-text-primary">
+
+<header id="header" class="fixed top-0 left-0 right-0 bg-charcoal border-b border-steel-dark z-50">
+    <div class="max-w-[1920px] mx-auto px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-12">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-cyan-glow to-cyan-teal rounded-lg flex items-center justify-center glow-medium">
+                    <i class="fa-solid fa-gem text-deep-space text-xl"></i>
+                </div>
+                <span class="orbitron text-2xl font-bold gradient-text">ANGELINA</span>
+            </div>
+            <nav class="flex items-center space-x-8">
+                <a href="#" class="text-text-primary font-medium hover:text-cyan-glow transition-colors">Dashboard</a>
+                <a href="#" class="text-cyan-glow font-medium">Memory</a>
+                <a href="#" class="text-text-primary font-medium hover:text-cyan-glow transition-colors">Settings</a>
+            </nav>
+        </div>
+        <div class="flex items-center space-x-4">
+            <button class="w-10 h-10 bg-gunmetal rounded-lg flex items-center justify-center hover:bg-steel-mid glow-soft transition-all">
+                <i class="fa-solid fa-bell text-cyan-glow"></i>
+            </button>
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-cyan-glow glow-soft">
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-1.jpg" alt="User" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="main-content" class="pt-20 px-8 max-w-[1920px] mx-auto">
+    <section id="page-header" class="py-8 border-b border-steel-dark mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="orbitron text-5xl font-bold gradient-text">Memory</h1>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <i class="fa-solid fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-cyan-glow"></i>
+                    <input type="text" placeholder="Search memories..." class="w-96 bg-gunmetal border border-steel-dark rounded-lg pl-12 pr-4 py-3 text-text-primary placeholder-text-muted focus:border-cyan-glow focus:outline-none transition-all glow-soft">
+                </div>
+                <button class="bg-cyan-glow text-deep-space px-6 py-3 rounded-lg font-semibold flex items-center space-x-2 hover:bg-cyan-teal transition-all glow-medium">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add Memory</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="filter-tabs" class="flex items-center space-x-8 border-b border-steel-dark">
+            <button class="filter-tab active px-4 py-3 font-semibold">All</button>
+            <button class="filter-tab px-4 py-3 font-semibold">Preferences</button>
+            <button class="filter-tab px-4 py-3 font-semibold">Clients</button>
+            <button class="filter-tab px-4 py-3 font-semibold">Business</button>
+            <button class="filter-tab px-4 py-3 font-semibold">Personal</button>
+        </div>
+    </section>
+
+    <section id="memory-list" class="pb-12">
+        <div class="space-y-3">
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-preference px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Preference</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">User prefers dark mode interfaces with high contrast for better readability during late-night coding sessions. Dislikes bright, flashy animations.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Jan 15, 2024</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 47 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 2 hours ago</span>
+                </div>
+            </div>
+
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-client px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Client</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">TechCorp prefers weekly status updates sent every Friday at 3 PM EST. Main contact: Sarah Johnson (sarah.j@techcorp.com). Budget approval requires VP sign-off.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Jan 10, 2024</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 128 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 5 hours ago</span>
+                </div>
+            </div>
+
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-business px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Business</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">Q1 2024 revenue target: $2.5M. Focus areas: Enterprise clients, SaaS expansion, and strategic partnerships. Monthly board meetings scheduled for first Tuesday of each month.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Jan 2, 2024</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 89 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 1 day ago</span>
+                </div>
+            </div>
+
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-personal px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Personal</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">Birthday: March 18th. Allergic to shellfish. Favorite coffee: Double espresso with oat milk. Gym schedule: Monday, Wednesday, Friday mornings at 6 AM.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Dec 28, 2023</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 34 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 3 days ago</span>
+                </div>
+            </div>
+
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-preference px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Preference</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">Communication style: Direct and concise. Prefers Slack over email for quick questions. Meetings should have clear agendas sent 24 hours in advance.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Jan 8, 2024</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 62 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 6 hours ago</span>
+                </div>
+            </div>
+
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-client px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Client</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">InnovateLabs requires all deliverables in Figma format. Design reviews happen bi-weekly on Tuesdays. Feedback turnaround expected within 48 hours. NDA signed until Dec 2025.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Jan 12, 2024</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 95 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 4 hours ago</span>
+                </div>
+            </div>
+
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-business px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Business</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">Annual company retreat scheduled for June 15-17 in Austin, Texas. Team building activities and strategic planning sessions. Budget allocated: $45,000.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Jan 5, 2024</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 23 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 2 days ago</span>
+                </div>
+            </div>
+
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-personal px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Personal</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">Learning Spanish - currently at intermediate level. Practice sessions with tutor every Thursday at 7 PM. Goal: Conversational fluency by summer vacation to Barcelona.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Dec 20, 2023</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 18 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 1 week ago</span>
+                </div>
+            </div>
+
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-preference px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Preference</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">Workspace setup: Dual 4K monitors, mechanical keyboard (Cherry MX Blue switches), ergonomic chair. Noise-canceling headphones essential for focus. Prefers lo-fi music while working.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Jan 3, 2024</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 41 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 8 hours ago</span>
+                </div>
+            </div>
+
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-client px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Client</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">DesignHub Inc. brand guidelines: Primary color #2563eb, secondary #10b981. Montserrat font family. Logo must have 20px minimum clearance. All assets delivered in SVG + PNG formats.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Jan 14, 2024</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 156 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 1 hour ago</span>
+                </div>
+            </div>
+
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-business px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Business</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">Product launch timeline: Beta testing Feb 1-28, public launch March 15. Marketing campaign starts March 1. Press release draft due Feb 10. Launch event venue booked at Grand Plaza.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Jan 7, 2024</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 74 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 12 hours ago</span>
+                </div>
+            </div>
+
+            <div class="memory-card bg-charcoal border border-steel-dark rounded-xl p-5 relative">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="tag-personal px-3 py-1 rounded text-xs font-semibold uppercase tracking-wide">Personal</span>
+                    <button class="more-menu w-8 h-8 flex items-center justify-center hover:bg-gunmetal rounded-lg transition-all">
+                        <i class="fa-solid fa-ellipsis-vertical text-text-muted"></i>
+                    </button>
+                </div>
+                <p class="text-text-primary mb-4 leading-relaxed" style="font-size: 15px;">Reading list: "Atomic Habits" by James Clear (in progress), "The Design of Everyday Things" (next), "Sprint" by Jake Knapp (completed). Target: 2 books per month.</p>
+                <div class="flex items-center space-x-6 text-xs text-text-muted">
+                    <span><i class="fa-solid fa-calendar mr-2"></i>Created: Jan 1, 2024</span>
+                    <span><i class="fa-solid fa-eye mr-2"></i>Accessed: 29 times</span>
+                    <span><i class="fa-solid fa-clock mr-2"></i>Last: 5 days ago</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>

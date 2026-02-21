@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - ANGELINA AI Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: {
+                            primary: '#0B0F17',
+                            secondary: '#111827',
+                            card: '#151C2C',
+                            input: '#0D1220',
+                        },
+                        accent: {
+                            DEFAULT: '#00E5BF',
+                            dim: 'rgba(0,229,191,0.15)',
+                            blue: '#3B82F6',
+                            purple: '#8B5CF6',
+                            orange: '#FF8A50',
+                            pink: '#EC4899',
+                        },
+                        status: {
+                            success: '#3FB950',
+                            error: '#F85149',
+                            warning: '#F59E0B',
+                        },
+                        text: {
+                            primary: '#F0F6FC',
+                            secondary: '#8B949E',
+                            muted: '#484F58',
+                        },
+                        border: {
+                            DEFAULT: 'rgba(255,255,255,0.06)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 24px rgba(0,0,0,0.4)',
+                        'glow': '0 0 15px rgba(0, 229, 191, 0.1)',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F17;
+            color: #F0F6FC;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F17; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151; 
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .typing-dot {
+            animation: pulse-dot 1.4s ease-in-out infinite;
+        }
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        .message-enter {
+            animation: messageSlide 0.3s ease-out;
+        }
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <!-- TOPBAR -->
+    <header id="header" class="h-[56px] bg-bg-secondary border-b border-border flex items-center justify-between px-6 z-50 shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-accent flex items-center justify-center text-bg-primary font-bold text-lg shadow-lg shadow-accent/20">
+                <i class="fa-solid fa-a"></i>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="font-bold text-lg tracking-wide text-text-primary">ANGELINA</span>
+                <div class="px-2 py-0.5 rounded-full bg-status-success/10 border border-status-success/20 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></span>
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-status-success">Online</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="hidden md:flex items-center h-full">
+            <a href="#" class="h-full flex items-center px-5 text-sm font-medium text-accent border-b-2 border-accent bg-accent/5">Chat</a>
+            <a href="#" class="h-full flex items-center px-5 text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">Tasks</a>
+            <a href="#" class="h-full flex items-center px-5 text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">Dashboard</a>
+            <a href="#" class="h-full flex items-center px-5 text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">Social</a>
+            <a href="#" class="h-full flex items-center px-5 text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">Settings</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <div class="relative hidden sm:block">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-xs"></i>
+                <input type="text" placeholder="Search..." class="bg-bg-input border border-border rounded-lg h-8 pl-9 pr-3 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-accent/50 w-48 transition-colors">
+                <div class="absolute right-2 top-1/2 -translate-y-1/2 flex gap-1">
+                    <span class="bg-bg-card border border-border rounded px-1.5 py-0.5 text-[10px] text-text-secondary font-mono">⌘</span>
+                    <span class="bg-bg-card border border-border rounded px-1.5 py-0.5 text-[10px] text-text-secondary font-mono">K</span>
+                </div>
+            </div>
+            
+            <button class="relative text-text-secondary hover:text-text-primary transition-colors">
+                <i class="fa-regular fa-bell"></i>
+                <span class="absolute -top-1 -right-1 w-2 h-2 bg-accent-orange rounded-full border border-bg-secondary"></span>
+            </button>
+            
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-accent-blue to-accent-purple p-[1px] cursor-pointer">
+                <div class="w-full h-full rounded-full bg-bg-secondary flex items-center justify-center overflow-hidden">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="User" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <div class="flex flex-1 overflow-hidden">
+        
+        <!-- CHAT MESSAGES AREA -->
+        <main id="chat-main" class="flex-1 flex flex-col bg-bg-primary relative">
+            
+            <!-- Messages Container -->
+            <div id="messages-container" class="flex-1 overflow-y-auto px-6 py-8">
+                <div class="max-w-[900px] mx-auto space-y-8">
+                    
+                    <!-- User Message 1 -->
+                    <div id="message-1" class="flex gap-4 items-start message-enter">
+                        <div class="w-8 h-8 rounded-lg bg-accent-blue/20 border border-accent-blue/30 flex items-center justify-center text-accent-blue font-bold text-sm shrink-0">
+                            D
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-sm font-semibold text-text-primary">Dhruv</span>
+                                <span class="text-[11px] text-text-muted">10:32 AM</span>
+                            </div>
+                            <div class="text-[14px] leading-[1.7] text-text-secondary">
+                                Hey Angelina, can you check my email and create a task for the most important one?
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Message 1 with Tool Calls -->
+                    <div id="message-2" class="flex gap-4 items-start message-enter">
+                        <div class="w-8 h-8 rounded-lg bg-accent/20 border border-accent/30 flex items-center justify-center text-accent font-bold text-sm shrink-0">
+                            A
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-sm font-semibold text-text-primary">Angelina</span>
+                                <span class="text-[11px] text-text-muted">10:32 AM</span>
+                            </div>
+                            <div class="text-[14px] leading-[1.7] text-text-secondary mb-4">
+                                Sure! Let me check your email for you.
+                            </div>
+
+                            <!-- Tool Call Card: Gmail -->
+                            <div class="bg-accent/5 border border-accent/20 rounded-lg p-4 mb-4">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <div class="w-6 h-6 rounded bg-accent-blue/15 flex items-center justify-center text-accent-blue">
+                                        <i class="fa-solid fa-envelope text-xs"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-accent">TOOL CALL — Gmail</span>
+                                </div>
+                                <div class="font-mono text-[12px] text-text-secondary leading-relaxed">
+                                    <div class="text-accent-blue">check_email(</div>
+                                    <div class="pl-4">folder: <span class="text-text-primary">"inbox"</span>,</div>
+                                    <div class="pl-4">limit: <span class="text-text-primary">10</span>,</div>
+                                    <div class="pl-4">unread_only: <span class="text-text-primary">true</span></div>
+                                    <div class="text-accent-blue">)</div>
+                                </div>
+                            </div>
+
+                            <!-- Tool Result Card -->
+                            <div class="bg-status-success/5 border border-status-success/20 rounded-lg p-4 mb-4">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <div class="w-6 h-6 rounded bg-status-success/15 flex items-center justify-center text-status-success">
+                                        <i class="fa-solid fa-check text-xs"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-status-success">RESULT</span>
+                                </div>
+                                <div class="font-mono text-[12px] text-text-secondary leading-relaxed">
+                                    <div class="text-text-primary mb-2">Found 3 unread emails:</div>
+                                    <div class="pl-4 space-y-1">
+                                        <div>• <span class="text-accent-blue">Product Team</span> - Q1 Roadmap Review</div>
+                                        <div>• <span class="text-accent-blue">Sarah Chen</span> - Design System Updates</div>
+                                        <div>• <span class="text-accent-blue">Marketing</span> - Newsletter Draft</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-[14px] leading-[1.7] text-text-secondary mb-4">
+                                I found <span class="font-bold text-text-primary">3 unread emails</span>. The most important one appears to be from the <span class="font-bold text-text-primary">Product Team</span> about the Q1 Roadmap Review. Let me create a task for that.
+                            </div>
+
+                            <!-- Tool Call Card: ClickUp -->
+                            <div class="bg-accent/5 border border-accent/20 rounded-lg p-4 mb-4">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <div class="w-6 h-6 rounded bg-accent/15 flex items-center justify-center text-accent">
+                                        <i class="fa-solid fa-check-circle text-xs"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-accent">TOOL CALL — ClickUp</span>
+                                </div>
+                                <div class="font-mono text-[12px] text-text-secondary leading-relaxed">
+                                    <div class="text-accent">create_task(</div>
+                                    <div class="pl-4">name: <span class="text-text-primary">"Review Q1 Roadmap"</span>,</div>
+                                    <div class="pl-4">description: <span class="text-text-primary">"Review and provide feedback on Q1 roadmap from Product Team"</span>,</div>
+                                    <div class="pl-4">priority: <span class="text-text-primary">"high"</span>,</div>
+                                    <div class="pl-4">due_date: <span class="text-text-primary">"today"</span></div>
+                                    <div class="text-accent">)</div>
+                                </div>
+                            </div>
+
+                            <!-- Tool Result Card -->
+                            <div class="bg-status-success/5 border border-status-success/20 rounded-lg p-4 mb-4">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <div class="w-6 h-6 rounded bg-status-success/15 flex items-center justify-center text-status-success">
+                                        <i class="fa-solid fa-check text-xs"></i>
+                                    </div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-status-success">RESULT</span>
+                                </div>
+                                <div class="font-mono text-[12px] text-text-secondary leading-relaxed">
+                                    <div class="text-status-success">✓ Task created successfully</div>
+                                    <div class="pl-4 mt-2">ID: <span class="text-text-primary">#TASK-1247</span></div>
+                                    <div class="pl-4">Status: <span class="text-text-primary">To Do</span></div>
+                                    <div class="pl-4">Due: <span class="text-text-primary">Today, 5:00 PM</span></div>
+                                </div>
+                            </div>
+
+                            <div class="text-[14px] leading-[1.7] text-text-secondary">
+                                Done! I've created a <span class="font-bold text-text-primary">high-priority task</span> for you to review the Q1 Roadmap. It's due today at 5:00 PM. You can find it in your ClickUp workspace.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Message 2 -->
+                    <div id="message-3" class="flex gap-4 items-start message-enter">
+                        <div class="w-8 h-8 rounded-lg bg-accent-blue/20 border border-accent-blue/30 flex items-center justify-center text-accent-blue font-bold text-sm shrink-0">
+                            D
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-sm font-semibold text-text-primary">Dhruv</span>
+                                <span class="text-[11px] text-text-muted">10:34 AM</span>
+                            </div>
+                            <div class="text-[14px] leading-[1.7] text-text-secondary">
+                                Perfect! Thanks. Can you also summarize what the email says?
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Message 2 with Typing Indicator -->
+                    <div id="message-4" class="flex gap-4 items-start message-enter">
+                        <div class="w-8 h-8 rounded-lg bg-accent/20 border border-accent/30 flex items-center justify-center text-accent font-bold text-sm shrink-0">
+                            A
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-sm font-semibold text-text-primary">Angelina</span>
+                                <span class="text-[11px] text-text-muted">10:34 AM</span>
+                            </div>
+                            
+                            <!-- Typing Indicator -->
+                            <div class="flex items-center gap-1.5 py-2">
+                                <div class="w-1.5 h-1.5 rounded-full bg-accent typing-dot"></div>
+                                <div class="w-1.5 h-1.5 rounded-full bg-accent typing-dot"></div>
+                                <div class="w-1.5 h-1.5 rounded-full bg-accent typing-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Input Area (Fixed Bottom) -->
+            <div id="chat-input-area" class="border-t border-border bg-bg-primary px-6 py-4 shrink-0">
+                <div class="max-w-[900px] mx-auto">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="bg-bg-card border border-border rounded-full px-3 py-1 flex items-center gap-2 cursor-pointer hover:border-accent-blue/30 transition-colors">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent-blue"></span>
+                            <span class="text-[11px] font-medium text-text-secondary">Gemini 3 Flash</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] text-text-muted"></i>
+                        </div>
+                        <div class="bg-bg-card border border-border rounded-full px-3 py-1 flex items-center gap-2 cursor-pointer hover:border-accent-purple/30 transition-colors">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent-purple"></span>
+                            <span class="text-[11px] font-medium text-text-secondary">GPT-4o Mini RealTime</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] text-text-muted"></i>
+                        </div>
+                    </div>
+
+                    <div class="relative group">
+                        <div class="absolute -inset-0.5 bg-gradient-to-r from-accent/20 to-accent-blue/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                        <div class="relative flex items-center bg-bg-input border border-border rounded-[14px] p-1.5 pl-4 shadow-lg shadow-black/20 focus-within:border-accent/30 transition-colors">
+                            <input type="text" placeholder="Type a message or click A to talk..." class="flex-1 bg-transparent border-none text-text-primary placeholder-text-muted text-[15px] focus:outline-none h-10">
+                            
+                            <div class="flex items-center gap-1.5 pr-1">
+                                <button class="w-8 h-8 flex items-center justify-center rounded-lg text-text-muted hover:text-text-primary hover:bg-white/5 transition-colors">
+                                    <i class="fa-solid fa-paperclip text-sm"></i>
+                                </button>
+                                <button class="w-11 h-11 flex items-center justify-center rounded-full bg-accent text-bg-primary font-bold text-lg hover:bg-accent/90 transition-colors shadow-lg shadow-accent/20 relative">
+                                    <span>A</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- CONTEXT SIDEBAR (Right) -->
+        <aside id="context-sidebar" class="w-[300px] bg-[#0E1322] border-l border-border hidden xl:flex flex-col shrink-0 overflow-y-auto">
+            
+            <!-- Active Tools Section -->
+            <div class="p-5 border-b border-border/50">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-text-muted">Active Tools</h3>
+                    <div class="w-5 h-5 rounded bg-status-success/10 flex items-center justify-center">
+                        <span class="text-[10px] font-bold text-status-success">2</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <!-- Tool: Gmail -->
+                    <div class="bg-bg-card border border-border rounded-lg p-3 hover:border-accent-blue/30 transition-colors cursor-pointer">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-8 h-8 rounded bg-accent-blue/15 flex items-center justify-center text-accent-blue">
+                                <i class="fa-solid fa-envelope text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-[13px] font-semibold text-text-primary">Gmail</div>
+                                <div class="text-[10px] text-text-muted">Email integration</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="flex-1 h-1 bg-bg-input rounded-full overflow-hidden">
+                                <div class="h-full bg-status-success rounded-full" style="width: 100%"></div>
+                            </div>
+                            <span class="text-[10px] font-semibold text-status-success flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                                Connected
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Tool: ClickUp -->
+                    <div class="bg-bg-card border border-border rounded-lg p-3 hover:border-accent/30 transition-colors cursor-pointer">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-8 h-8 rounded bg-accent/15 flex items-center justify-center text-accent">
+                                <i class="fa-solid fa-check-circle text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-[13px] font-semibold text-text-primary">ClickUp</div>
+                                <div class="text-[10px] text-text-muted">Task management</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="flex-1 h-1 bg-bg-input rounded-full overflow-hidden">
+                                <div class="h-full bg-status-success rounded-full" style="width: 100%"></div>
+                            </div>
+                            <span class="text-[10px] font-semibold text-status-success flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                                Connected
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Memories Section -->
+            <div class="p-5 flex-1">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-text-muted">Related Memories</h3>
+                    <button class="text-text-muted hover:text-text-secondary transition-colors">
+                        <i class="fa-solid fa-rotate-right text-xs"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-3">
+                    <!-- Memory Card 1 -->
+                    <div class="bg-bg-card border border-border rounded-lg p-3 hover:border-accent/20 transition-colors cursor-pointer">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-accent-blue/20 border border-accent-blue/30 flex items-center justify-center text-accent-blue font-bold text-xs shrink-0">
+                                PT
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-[12px] font-bold text-text-primary mb-1">Product Team</div>
+                                <div class="text-[11px] text-text-secondary leading-relaxed line-clamp-2">
+                                    Regular meetings about roadmap planning and feature prioritization
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-border/50">
+                            <span class="text-[10px] text-text-muted">Last contact</span>
+                            <span class="text-[10px] font-medium text-text-secondary">2 days ago</span>
+                        </div>
+                    </div>
+
+                    <!-- Memory Card 2 -->
+                    <div class="bg-bg-card border border-border rounded-lg p-3 hover:border-accent/20 transition-colors cursor-pointer">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-accent-purple/20 border border-accent-purple/30 flex items-center justify-center text-accent-purple font-bold text-xs shrink-0">
+                                SC
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-[12px] font-bold text-text-primary mb-1">Sarah Chen</div>
+                                <div class="text-[11px] text-text-secondary leading-relaxed line-clamp-2">
+                                    Design lead collaborating on design system updates and UI components
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-border/50">
+                            <span class="text-[10px] text-text-muted">Last contact</span>
+                            <span class="text-[10px] font-medium text-text-secondary">1 week ago</span>
+                        </div>
+                    </div>
+
+                    <!-- Memory Card 3 -->
+                    <div class="bg-bg-card border border-border rounded-lg p-3 hover:border-accent/20 transition-colors cursor-pointer">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-accent-orange/20 border border-accent-orange/30 flex items-center justify-center text-accent-orange font-bold text-xs shrink-0">
+                                Q1
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-[12px] font-bold text-text-primary mb-1">Q1 Roadmap</div>
+                                <div class="text-[11px] text-text-secondary leading-relaxed line-clamp-2">
+                                    Strategic planning document outlining key initiatives for first quarter
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-border/50">
+                            <span class="text-[10px] text-text-muted">Created</span>
+                            <span class="text-[10px] font-medium text-text-secondary">3 weeks ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversation Info -->
+            <div class="p-5 border-t border-border/50 mt-auto">
+                <div class="bg-bg-card border border-border rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-text-muted">Conversation</span>
+                        <button class="text-text-muted hover:text-text-secondary transition-colors">
+                            <i class="fa-solid fa-ellipsis text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-2 text-[12px]">
+                        <div class="flex justify-between">
+                            <span class="text-text-muted">Messages</span>
+                            <span class="text-text-primary font-medium">4</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-text-muted">Tools used</span>
+                            <span class="text-text-primary font-medium">2</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-text-muted">Duration</span>
+                            <span class="text-text-primary font-medium">2 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</body>
+</html>
